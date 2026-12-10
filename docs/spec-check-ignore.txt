@@ -1,0 +1,6 @@
+# Deliberately accepted check messages: one text fragment per line.
+# Temporary until the use case files exist (parts 2 to 5). Remove the first two lines with the last use case.
+im Diagramm, aber keine Datei
+von keinem Use Case realisiert
+# English wording of the validation formula in English documents.
+englische Verbform validates

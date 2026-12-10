@@ -1,0 +1,155 @@
+# Entity Model
+
+Records, Versions, DID documents and Proofs follow RWP 0.1.0. This model lists only what OpenRWP adds, and names the RWP chapter for the rest.
+
+Hash notation: inside a DID a hash is 64 lowercase hexadecimal characters without prefix. In all fields of a Record, Version and DID document a hash is the prefix `sha256:` followed by the same 64 characters (RWP 0.1.0, chapters 3.4 and 4.6).
+
+```mermaid
+erDiagram
+    INSTALLATION ||--|| AGENT : "creates administrator"
+    INSTALLATION ||--|{ SCHEMA_RECORD : "creates"
+    AGENT ||--|{ SIGNING_KEY : "holds"
+    AGENT ||--o{ LOGIN_CHALLENGE : "answers"
+    AGENT ||--o{ RECORD : "owns"
+    RECORD }o--|| SCHEMA_RECORD : "is typed by"
+    RECORD ||--|{ DID_DOCUMENT_VERSION : "is described by"
+    RECORD ||--o{ VERSION : "contains"
+    VERSION ||--|{ REPRESENTATION : "has"
+    VERSION ||--o{ PROOF : "carries"
+    VERSION }o--o| VERSION : "has parent"
+    PROOF }o--|| SIGNING_KEY : "is made with"
+    DID_DOCUMENT_VERSION }o--o| DID_DOCUMENT_VERSION : "follows"
+    LOCAL_LINK }o--|| RECORD : "binds file to"
+    RESOLUTION_RUN ||--|{ RESOLUTION_STEP : "consists of"
+```
+
+## Installation
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| agentNamespace | Namespace (UUID) | Yes | Canonical lowercase UUID version 4 (RWP 4.4) |
+| noteNamespace | Namespace (UUID) | No | Same form; defaults to agentNamespace |
+| documentNamespace | Namespace (UUID) | No | Same form; defaults to agentNamespace |
+| network | Enum: test, production | Yes | One value for all three Namespaces (C-003) |
+| rootSchemaVersions | List of pinned versionHash | Yes | Fixed to RWP 0.1.0, Annex A, table of Root Schemas (C-006) |
+
+## Agent
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| did | DID | Yes | Record DID of the AgentRecord in agentNamespace |
+| name | String | Yes | AgentRecord field `name` (RWP 12.1) |
+| agentType | Enum | Yes | One of organization, person, softwareAgent (RWP 12.1) |
+| role | Enum: administrator, author | Yes | The installation creates exactly one administrator |
+| blocked | Boolean | No | Not used in this version |
+
+An Agent is described by an AgentRecord whose type is the Root AgentRecord Schema (C-006).
+
+## Signing Key
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| id | DID URL | Yes | Fragment of the Agent DID (RWP 3.1, verificationMethod) |
+| publicKey | Multibase string | Yes | Ed25519 key, prefix `z` (RWP 12.3) |
+| location | Enum: browser, file | Yes | Note Producer: browser; Desktop Producer: file (C-010) |
+
+The private key never appears in any Record. The public key is listed in the DID document of the Agent.
+
+## Login Challenge
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| agentDid | DID | Yes | Refers to a registered Agent |
+| nonce | String | Yes | Used at most once |
+| issuedAt | ISO 8601 | Yes | |
+| expiresAt | ISO 8601 | Yes | Later than issuedAt; duration see C-014 |
+
+## Record
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| did | DID | Yes | Namespace of the matching Installation setting; recordId unique within the Namespace (RWP 4.2) |
+| recordKind | Enum: agent, schema, note, document | Yes | Derived from the SchemaRecord that types the Record |
+| metadata | Object | Yes | Core metadata per RWP 5.1; `transit` is `internal` for all kinds |
+| payload | List of Version | No | Empty while the DID is reserved (RWP 3.8) |
+| recordHash | Hash | Yes | Per RWP 7.2; recalculated after every change |
+| status | Enum: reserved, draft, finalised | Yes | Derived: reserved without Version; finalised if at least one Version is finalised |
+
+Notes use the SchemaRecord for notes, documents the SchemaRecord for documents, Agents the Root AgentRecord Schema.
+
+## Schema Record
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| did | DID | Yes | Record DID in the Namespace of the Producer it serves |
+| displayName | String | Yes | RWP 13.1 |
+| allowedStates | List | Yes | Notes: draft, finalized. Documents: draft |
+| payloadFormats | Object | Yes | Notes: text/markdown in both states. Documents: ODT in draft |
+| signaturePolicy | Enum | Yes | Notes: owner. Documents: none |
+| recordType | DID | Yes | DID of the Root SchemaRecord; no subClassOf (C-006) |
+
+The installation creates one Schema Record for notes and one for documents, and finalises both.
+
+## Version
+
+Fields per RWP 6.1 (versionHash, state, parents, createdAt, modifiedAt, proof, representations). OpenRWP adds:
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| versionReason | String | No | Free text of the Author |
+| parents | List of Hash | Yes | Empty for the first Version of a Record; otherwise exactly one Hash, the latest Version of the Record. OpenRWP creates no branches and no merges (C-015). No cycle (RWP 6.8.1) |
+| state | Enum | Yes | Notes: draft or finalized. Documents: draft only (C-007) |
+
+## Representation
+
+Fields per RWP 6.2. OpenRWP uses exactly one Representation per Version.
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| format | MIME type | Yes | Notes: text/markdown. Documents: the ODT media type |
+| content | String | Yes | Notes: text. Documents: bytes as Base64 with padding; at most the request size of C-008 |
+| contentHash | Hash | Yes | Per RWP 7.4 |
+| primary | Boolean | Yes | true |
+| role | String | No | `source` |
+
+## Proof
+
+Fields per RWP 7.7 (type DataIntegrityProof, cryptosuite eddsa-jcs-2022, created, verificationMethod, proofPurpose, proofValue).
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| proofPurpose | String | Yes | `assertionMethod` for Versions |
+| verificationMethod | DID URL | Yes | A Signing Key of the owner Agent that is in the current DID document |
+
+Only finalised Versions carry a Proof.
+
+## DID Document Version
+
+Fields per RWP 3.1 (context, id, recordEndpoint, created, updated, currentVersionHash, previousVersionHash, proof, controller, verificationMethod). OpenRWP adds:
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| versionHash | Hash | Yes | Per RWP 3.4, including proof |
+| recordEndpoint | List of URL | Yes | Points to the Custodian of the same installation |
+| controller | DID | Yes | The Agent DID that owns the Record |
+
+A new DID document version arises when the DID is reserved, when the first Version is saved, and when a Version is finalised (RWP 3.3).
+
+## Local Link (Desktop Producer)
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| filePath | String | Yes | Path of the local ODT file relative to the working folder |
+| recordDid | DID | Yes | A document Record |
+| lastVersionHash | Hash | Yes | Latest Version stored from this file |
+
+## Resolution Run and Resolution Step (Finder, not stored)
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| inputDid | DID | Yes | Valid Record DID |
+| network | Enum: test, production | Yes | Chosen in the Finder |
+| peer | host and port | No | Defaults to the configured peer (C-009) |
+| stepNumber | Integer | Yes | 1 input, 2 registry lookup, 3 DID document, 4 Record |
+| rawResponse | Text | Yes | Unmodified response of the step |
+| outcome | Enum: success, failure | Yes | |

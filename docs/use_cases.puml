@@ -1,0 +1,41 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Implementer" as implementer
+actor "Administrator" as admin
+actor "Author" as author
+actor "Consumer" as consumer
+
+rectangle "OpenRWP" {
+    usecase "UC-001\nInstall OpenRWP" as UC001
+    usecase "UC-002\nRegister an Agent" as UC002
+    usecase "UC-003\nLog in with an Agent DID" as UC003
+    usecase "UC-004\nWrite a note" as UC004
+    usecase "UC-005\nContinue a note" as UC005
+    usecase "UC-006\nFinalise and sign a note" as UC006
+    usecase "UC-007\nInspect a note" as UC007
+    usecase "UC-008\nStore a local document" as UC008
+    usecase "UC-009\nStore a new version of a document" as UC009
+    usecase "UC-010\nRestore a version of a document" as UC010
+    usecase "UC-011\nResolve a DID document" as UC011
+    usecase "UC-012\nRetrieve a Record" as UC012
+    usecase "UC-013\nFollow a DID through the registry network" as UC013
+}
+
+implementer --> UC001
+admin ..> UC001
+admin --> UC002
+admin --> UC003
+author --> UC003
+author --> UC004
+author --> UC005
+author --> UC006
+author --> UC007
+author --> UC008
+author --> UC009
+author --> UC010
+consumer --> UC011
+consumer --> UC012
+consumer --> UC013
+
+@enduml
