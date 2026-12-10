@@ -1,8 +1,10 @@
 name: Deploy to VPS
 
+# Paused during the specification phase: deployment starts only manually.
+# To resume automatic deployment, add the trigger again:
+#   push:
+#     branches: [main]
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
