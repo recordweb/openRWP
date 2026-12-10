@@ -1,5 +1,7 @@
 # OpenRWP
 
+> **Status (2026-12-10):** The specification for the rebuild of OpenRWP is in progress, see [docs/STATUS.md](docs/STATUS.md). The text below describes the legacy demonstrator (RWP 0.0.8, DID method `rwp`). It is replaced step by step. The legacy documents are in [docs/archive](docs/archive/). Automatic deployment is paused; the workflow starts only manually.
+
 Demo implementation of the **RWP Client-Custodian Binding** (draft 0.0.1) on top of the
 [RecordWeb Protocol](https://recordweb.github.io/rwp/) (RWP 0.0.8). It is a simple demo, not production quality.
 
@@ -41,8 +43,9 @@ core/ shared library without dependencies, used by server and clients
   bin/ keygen.js, dpop.js, make-version.js (helper tools)
 client-linux/ Linux client (Node.js CLI, no dependencies)
   bin/openrwp.js lib/ test/ testlib/
-docs/ project report and change list (German)
-.github/workflows/ deployment
+docs/ specification (docs/STATUS.md); legacy report and change list (German) in docs/archive/
+.github/workflows/ deployment (manual start), spec check
+tools/ spec_check.py (specification check)
 ```
 
 ## Storage
@@ -153,4 +156,4 @@ cd client-linux && npm test  # Not in docker-build, must be run manually
   placeholder DID.
 - The Android client is open. Capability links can be opened in any browser.
 
-See `docs/aenderungsliste.md` for the points that should change in RWP, RWC and the Binding.
+See `docs/archive/aenderungsliste.md` for the points that should change in RWP, RWC and the Binding.
