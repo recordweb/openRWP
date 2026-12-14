@@ -8,7 +8,7 @@
 - **FR-004:** As an Agent, I want to log in with my DID without a password, so that Producers know who creates and signs a Record.
 - **FR-005:** As an Author, I want to write a Markdown note and save it as a draft, so that my work is kept as a Record before it is final.
 - **FR-006:** As an Author, I want to finalise and sign a version of a note, so that its content is cryptographically secured and attributable to me.
-- **FR-007:** As an Author, I want to continue a finalised note with a new version, so that corrections keep the identity and history of the Record.
+- **FR-007:** As an Author, I want to open one of my notes and continue a finalised note with a new version, so that corrections keep the identity and history of the Record.
 - **FR-008:** As an Author, I want to see all versions of a note and open an earlier one, so that I can follow its history.
 - **FR-009:** As an Author, I want to inspect the identity, metadata, versions, proof and DID document of a note, so that I understand what a Record contains.
 - **FR-010:** As an Author, I want to store a local ODT file as a document Record from my computer, so that a working state of local work is kept as a Record.
@@ -32,7 +32,7 @@
 - **C-004:** OpenRWP runs as one isolated Docker stack. The only interface to the host is the reverse proxy of the host. It does not join other Docker networks.
 - **C-005:** Login uses the DID of an Agent without a password. Both Producers use the same mechanism.
 - **C-006:** The installation creates one SchemaRecord for each Producer. Each refers to the Root SchemaRecord and has no parent Schema, because no Root Schema for Information Records exists. AgentRecords refer to the Root AgentRecord Schema. The Root Schemas are pinned to the versions listed in RWP 0.1.0, Annex A.
-- **C-007:** Notes use the format Markdown. ODT files stay drafts and are not converted.
+- **C-007:** The content of a note is a JSON object with the fields title and text. The text is Markdown. ODT files stay drafts and are not converted.
 - **C-008:** A request may carry at most 25 MB. This value is configurable.
 - **C-009:** The Finder keeps its existing login. It reads only and uses the Fabric identity whose key location the user enters in the Finder.
 - **C-010:** The Note Producer keeps the Agent key in the browser. The Desktop Producer keeps it in a file.
@@ -44,4 +44,4 @@
 - **C-016:** The installation retrieves the Root Schemas from recordweb.org and accepts only the versions pinned in C-006.
 - **C-017:** The installation is one command on the host terminal. It asks for the values, sets up and shows the result. It shows the section for the reverse proxy and changes no configuration outside OpenRWP.
 - **C-018:** One host carries one installation of OpenRWP. The installation has one public address.
-- **C-019:** A note has at most 10,000 characters. The Note Producer shows the current number and the maximum. Above the maximum the note cannot be saved. The limit is far below the request size of C-008.
+- **C-019:** The title of a note has at most 500 characters and the text at most 10,000 characters. The Note Producer shows the current number and the maximum of the text. Above a maximum the note cannot be saved. The limits are far below the request size of C-008.

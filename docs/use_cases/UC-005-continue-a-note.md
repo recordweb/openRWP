@@ -72,8 +72,8 @@
 ### Success Postconditions
 
 - The Author has seen the latest Version of the note in the editor.
-- If the Author changed the text of a finalised note: one new draft Version exists. Its parent is the latest finalised Version. The finalised Versions are unchanged.
-- If the note already had a draft: the draft holds the last saved text.
+- If the Author changed the title or the text of a finalised note: one new draft Version exists. Its parent is the latest finalised Version. The finalised Versions are unchanged.
+- If the note already had a draft: the draft holds the last saved content.
 - The DID document of the note is unchanged by this use case.
 
 ### Failure Postconditions
@@ -85,15 +85,15 @@
 
 ### BR-001: List of notes
 
-The list shows every note whose owner is the Author, including notes without text. For each note it shows the title ("Untitled" if empty), the state and the time of the last change. The state is one of: no text, draft, finalised, finalised with a newer draft. The list offers the actions to create a note (UC-004) and to inspect a note (UC-007).
+The list shows every note whose owner is the Author, including notes without content. For each note it shows the title ("Untitled" if empty), the state and the time of the last change. The state is one of: no text, draft, finalised, finalised with a newer draft. The list offers the actions to create a note (UC-004) and to inspect a note (UC-007).
 
 ### BR-002: Opened note
 
-The editor shows the text of the latest Version: the draft if one exists, otherwise the finalised Version. The Author can open only notes that the Author owns.
+The editor shows the content of the latest Version: the draft if one exists, otherwise the finalised Version. The Author can open only notes that the Author owns.
 
 ### BR-003: New draft after finalisation
 
-A Version that is finalised does not change. When the text of such a note is changed and saved, the system creates a new draft Version. Its parent is the latest finalised Version, and its text is the changed text. The system does not compare the new draft with the finalised Version: a draft with the same text as the finalised Version stays a draft. A note has at most one draft (C-015). A change of the title alone creates no Version. Saving the draft later replaces its text, as in UC-004 BR-003.
+A Version that is finalised does not change. When the title or the text of such a note is changed and saved, the system creates a new draft Version. Its parent is the latest finalised Version, and its content is the changed content. The system does not compare the new draft with the finalised Version: a draft with the same content as the finalised Version stays a draft. A note has at most one draft (C-015). Saving the draft later replaces its content, as in UC-004 BR-003.
 
 ### BR-004: Reason for the change
 

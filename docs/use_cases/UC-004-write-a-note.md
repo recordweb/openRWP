@@ -5,7 +5,7 @@
 **Use Case ID:** UC-004
 **Use Case Name:** Write a note
 **Primary Actor:** Author
-**Goal:** The Author has a note whose text is kept as a draft, so that the work is not lost before the note is finalised.
+**Goal:** The Author has a note whose content is kept as a draft, so that the work is not lost before the note is finalised.
 **Trigger:** The Author chooses to create a new note in the Note Producer.
 **Status:** Reviewed
 **Requirements:** [FR-005, C-007, C-010, C-011, C-014, C-019](../requirements.md)
@@ -18,11 +18,11 @@
 ## Main Success Scenario
 
 1. The Author chooses to create a new note.
-2. The system creates the note without text in the note Namespace and shows its DID (BR-001).
+2. The system creates the note without content in the note Namespace and shows its DID (BR-001).
 3. The system shows an empty editor with the title, the number of characters and the maximum (BR-005).
 4. The Author types text or changes the title.
-5. The system checks the length and saves the text as the draft of the note (BR-002, BR-003) and sets the title (BR-004).
-6. The system shows that the text is saved.
+5. The system checks the length and saves the content as the draft of the note (BR-002, BR-003, BR-004).
+6. The system shows that the content is saved.
 7. The Author repeats steps 4 to 6 until the Author leaves the note.
 
 ## Alternative Flows
@@ -32,16 +32,16 @@
 **Trigger:** The Author leaves the note before typing any text (steps 3-4)
 **Flow:**
 
-1. The note stays without text and without a draft (BR-001).
+1. The note stays without content and without a draft (BR-001).
 2. Use case ends.
 
-### A2: Text is longer than the maximum
+### A2: Title or text is longer than the maximum
 
-**Trigger:** The system finds that the text has more characters than the maximum (step 5)
+**Trigger:** The system finds that the title or the text has more characters than its maximum (step 5)
 **Flow:**
 
-1. The system warns the Author that the text is too long and does not save it (BR-005).
-2. The Author shortens the text.
+1. The system warns the Author that the title or the text is too long and does not save it (BR-005).
+2. The Author shortens the title or the text.
 3. Use case continues at step 4.
 
 ### A3: Session ends soon
@@ -58,18 +58,18 @@
 **Trigger:** The system finds that the session has ended (step 5)
 **Flow:**
 
-1. The system informs the Author that the text is not saved and that a new login is needed.
+1. The system informs the Author that the content is not saved and that a new login is needed.
 2. The Author logs in again (UC-003).
-3. The system saves the text that is still in the editor (BR-002, BR-006).
+3. The system saves the content that is still in the editor (BR-002, BR-006).
 4. Use case continues at step 6.
 
 ### A5: Saving fails
 
-**Trigger:** The system finds that the text cannot be saved (step 5)
+**Trigger:** The system finds that the content cannot be saved (step 5)
 **Flow:**
 
-1. The system shows that the text is not saved.
-2. The system tries again at the next change of the text.
+1. The system shows that the content is not saved.
+2. The system tries again at the next change.
 3. Use case continues at step 4.
 
 ### A6: Author leaves with unsaved changes
@@ -85,15 +85,14 @@
 ### Success Postconditions
 
 - A note exists in the note Namespace. Its owner is the Author. It is typed by the note Schema and has transit internal.
-- The note has one draft Version with one Markdown Representation that holds the last saved text.
+- The note has one draft Version with one Representation that holds the last saved title and text.
 - The DID document of the note has a new version since the first draft was saved.
-- The note has a title (BR-004).
 - The Author knows the DID of the note.
 
 ### Failure Postconditions
 
-- A text that was not saved is not kept by the system (BR-006).
-- A note without text stays without a draft.
+- Content that was not saved is not kept by the system (BR-006).
+- A note without content stays without a draft.
 - A draft that was saved before stays as it was saved last.
 
 ## Business Rules
@@ -104,20 +103,20 @@ The note exists as soon as the Author chooses to create it, and its DID is creat
 
 ### BR-002: Autosave
 
-There is no Save button. The system saves 3 seconds after the last input and in any case 3 seconds after the first change that is not yet saved. One save runs at a time, and the newest text waits for the end of the running save. Nothing is saved if the text has not changed. The editor shows whether the text is being saved, is saved or is not saved.
+There is no Save button. The system saves 3 seconds after the last input and in any case 3 seconds after the first change that is not yet saved. One save runs at a time, and the newest content waits for the end of the running save. Nothing is saved if the content has not changed. The editor shows whether the content is being saved, is saved or is not saved.
 
 ### BR-003: Draft
 
-The first save creates the first Version of the note as a draft. Every further save replaces the text of this draft. No new Version arises before the note is finalised (UC-006). A new version of the DID document arises with the first save and not with the later saves.
+The first save creates the first Version of the note as a draft. Every further save replaces the content of this draft. A change of the title counts as a change of the content. No new Version arises before the note is finalised (UC-006). A new version of the DID document arises with the first save and not with the later saves.
 
 ### BR-004: Title
 
-The title is metadata of the note and not part of a Version. As long as the Author has not changed it, it is the first line of the text. After the Author has changed it, it stays as the Author wrote it. A note without title is shown as "Untitled".
+The title is a field of the content of the note and therefore part of the Version. As long as the Author has not changed it, it is the first line of the text. After the Author has changed it, it stays as the Author wrote it. A note without title is shown as "Untitled".
 
 ### BR-005: Maximum
 
-A note has at most the number of characters of C-019. The editor shows the current number and the maximum.
+The title has at most 500 characters and the text at most 10,000 characters (C-019). The editor shows the current number and the maximum of the text.
 
 ### BR-006: Known limits
 
-The editor keeps no local copy of the text. A text that is not saved is lost if the Author leaves the page before the next save. If two browser windows change the same note, the last save wins. The system does not detect this.
+The editor keeps no local copy of the content. Content that is not saved is lost if the Author leaves the page before the next save. If two browser windows change the same note, the last save wins. The system does not detect this.

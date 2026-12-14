@@ -21,8 +21,8 @@
 | Artifact | File | Status | Approved on |
 |---|---|---|---|
 | Vision | docs/vision.md | Approved | 2026-12-10 |
-| Requirements | docs/requirements.md | Approved | 2026-12-10 (FR-001, C-016 to C-018 changed 2026-12-14; C-019 added 2026-12-14) |
-| Entity model | docs/entity_model.md | Approved | 2026-12-10 (changed 2026-12-14, note metadata added 2026-12-14) |
+| Requirements | docs/requirements.md | Approved | 2026-12-10 (FR-001, C-016 to C-018 changed 2026-12-14; C-019 added, FR-007 and C-007 changed 2026-12-14) |
+| Entity model | docs/entity_model.md | Approved | 2026-12-10 (changed 2026-12-14; Note Content, Schema Record, Signing Key and Version changed 2026-12-14) |
 | Use case diagram | docs/use_cases.puml, docs/use_cases.md | Approved | 2026-12-10 |
 | Spec-Review | docs/spec-review.md | Draft | |
 
@@ -34,9 +34,9 @@
 | UC-002 | Register an Agent | Approved | 2026-12-14 | Name comparison ignores upper and lower case (accepted by approval) |
 | UC-003 | Log in with an Agent DID | Approved | 2026-12-14 | |
 | UC-004 | Write a note | Reviewed | | Known limits (BR-006): no local copy, two windows on one note, last save wins |
-| UC-005 | Continue a note | Draft | | Starts with the list of the Author's notes |
-| UC-006 | Finalise and sign a note | Draft | | |
-| UC-007 | Inspect a note | Draft | | |
+| UC-005 | Continue a note | Reviewed | | Drafts can be read by anyone who knows the DID (BR-006, accepted) |
+| UC-006 | Finalise and sign a note | Reviewed | | |
+| UC-007 | Inspect a note | Reviewed | | |
 | UC-008 | Store a local document | Draft | | |
 | UC-009 | Store a new version of a document | Draft | | |
 | UC-010 | Restore a version of a document | Draft | | |
@@ -63,6 +63,8 @@
 | The public address is fixed in the DID documents (record endpoint); changing the address later is not specified | UC-001 | No | open |
 | The key is held in the browser or a file (C-010); loss of the key cannot be recovered (key rotation and recovery are out of scope) | UC-002, UC-003 | No | accepted |
 | The editor keeps no local copy; two windows on one note are not detected, the last save wins; an unsaved text is lost when the page is left | UC-004 | No | accepted |
+| A draft is readable by anyone who knows the DID (C-011, RWP 6.8.4); OpenRWP has no access protection for drafts; this is explained in the documentation | UC-005 | No | accepted |
+| RWP 6.1 calls every Version immutable, while RWP 6.7.1 lets a draft change | RWP | No | for the Spec-Review |
 
 ## Change log / open decisions
 
@@ -84,14 +86,18 @@
 - 2026-12-14, decision: FR-001 extended by the public address. Constraints C-016, C-017 and C-018 added. The Entity model has the new entity Session and the attribute publicAddress.
 - 2026-12-14, decision: The check of the installation through the registry network was dropped because C-002 excludes the verification of the Namespace registration. The installation checks the Resolver locally.
 - 2026-12-14, decision (UC-004): A note exists as a Record without Version as soon as the Author chooses to create it. The first draft arises with the first autosave.
-- 2026-12-14, decision (UC-004): No Save button. The Note Producer saves 3 seconds after the last input and at the latest 3 seconds after the first unsaved change, one save at a time, nothing if the text is unchanged. It saves when the page is left; it keeps no local copy.
+- 2026-12-14, decision (UC-004): No Save button. The Note Producer saves 3 seconds after the last input and at the latest 3 seconds after the first unsaved change, one save at a time, nothing if the content is unchanged. It saves when the page is left; it keeps no local copy.
 - 2026-12-14, decision (UC-004): A draft is one Version that is replaced on every save (RWP 6.7.1: a draft may change). A new draft Version arises only after a finalisation.
 - 2026-12-14, decision (UC-004): Hashes of drafts are calculated as RWP 0.1.0 requires (contentHash, versionHash, recordHash). No relaxation for drafts; the practice shows whether the mechanism works.
-- 2026-12-14, decision (UC-004): The title is metadata of the note (extension entry in the note Schema), follows the first line until the Author changes it, and is not covered by a Proof. The note has no further optional fields.
-- 2026-12-14, decision (UC-004): A note has at most 10,000 characters (C-019); the editor shows the number and the maximum.
+- 2026-12-14, decision (UC-004): The content of a note is one JSON object with the fields title and text (C-007, Entity model: Note Content). The title is part of the Version and is covered by the Proof. It follows the first line of the text until the Author changes it. The note has no further optional fields.
+- 2026-12-14, decision (UC-004): The title has at most 500 characters and the text at most 10,000 characters (C-019); the editor shows the number and the maximum of the text.
 - 2026-12-14, decision (UC-004): 5 minutes before the end of the session the editor shows a notice with a link to log in again. The session is not extended; C-014 and UC-003 stay unchanged.
-- 2026-12-14, decision (UC-005): The use case starts with the list of the Author's notes.
+- 2026-12-14, decision (UC-005): The use case starts with the list of the Author's notes (own notes, including notes without content, latest change first). FR-007 extended accordingly.
+- 2026-12-14, decision (UC-005): The first save after a change of a finalised note creates the new draft. The system does not compare the draft with the finalised Version. The optional field "Reason for this change" does not block writing and is not covered by the Proof.
+- 2026-12-14, decision (UC-006): The Author confirms once before finalising. An empty text and a text equal to the previous Version can be finalised. The finalised Version and the new DID document version are stored together or not at all. The system shows the DID of the note and the DID of the finalised Version.
+- 2026-12-14, decision (UC-006): The key of an Agent is listed in verificationMethod, assertionMethod and capabilityInvocation of its DID document, because the Proof of the DID document version needs capabilityInvocation (RWP 3.5). Entity model: Signing Key. UC-002 stays unchanged.
+- 2026-12-14, decision (UC-007): The inspection shows the data as the Resolver and the Custodian deliver them, with a raw view (JSON) of the Record, each Version and the DID document. No verification of hashes or signatures. Earlier Versions can only be viewed. The Author inspects only own notes.
 
 ## Next session
 
-UC-004 is drafted on branch spec/uc-004-007 (draft pull request). UC-005 (with the list of the Author's notes), UC-006 and UC-007 follow in the same chat, then the pull request leaves the draft state. Check for UC-006: the DID document version that sets currentVersionHash needs a Proof by a key in capabilityInvocation of the owner (RWP 3.5); check whether the AgentRecords of UC-002 contain it. Planned split afterwards: part 4 UC-008 to UC-010, part 5 UC-011 to UC-013, part 6 test cases and review.
+UC-004 to UC-007 are written on branch spec/uc-004-007 (pull request 3). After the merge, part 4 starts a new chat with UC-008 to UC-010, part 5 with UC-011 to UC-013 (remove the two temporary lines in docs/spec-check-ignore.txt with the last use case), part 6 with the test cases and the review.
