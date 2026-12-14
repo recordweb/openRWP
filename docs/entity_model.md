@@ -55,7 +55,7 @@ An Agent is described by an AgentRecord whose type is the Root AgentRecord Schem
 | publicKey | Multibase string | Yes | Ed25519 key, prefix `z` (RWP 12.3) |
 | location | Enum: browser, file | Yes | Note Producer: browser; Desktop Producer: file (C-010) |
 
-The private key never appears in any Record. The public key is listed in the DID document of the Agent.
+The private key never appears in any Record. The public key is listed in the DID document of the Agent in `verificationMethod`, in `assertionMethod` (Proofs of Versions) and in `capabilityInvocation` (Proofs of DID document versions) (RWP 3.1, 3.5, 7.7).
 
 ## Login Challenge
 
@@ -94,11 +94,23 @@ Notes use the SchemaRecord for notes, documents the SchemaRecord for documents, 
 | did | DID | Yes | Record DID in the Namespace of the Producer it serves |
 | displayName | String | Yes | RWP 13.1 |
 | allowedStates | List | Yes | Notes: draft, finalized. Documents: draft |
-| payloadFormats | Object | Yes | Notes: text/markdown in both states. Documents: ODT in draft |
+| payloadFormats | Object | Yes | Notes: application/json in both states. Documents: ODT in draft |
+| jsonSchema | Object | Yes | RWP 13.1. Notes: the schema of the Note Content. Documents: carry no JSON content |
 | signaturePolicy | Enum | Yes | Notes: owner. Documents: none |
 | recordType | DID | Yes | DID of the Root SchemaRecord; no subClassOf (C-006) |
 
 The installation creates one Schema Record for notes and one for documents, and finalises both.
+
+## Note Content
+
+The content of a note is one JSON object. It is the content of the single Representation of every Version of the note.
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| title | String | Yes | At most 500 characters (C-019); may be empty. Follows the first line of the text until the Author changes it (UC-004) |
+| text | String | Yes | Markdown; at most 10,000 characters (C-019); may be empty |
+
+No other fields are allowed. The title is part of the Version and therefore covered by the Proof.
 
 ## Version
 
@@ -106,9 +118,11 @@ Fields per RWP 6.1 (versionHash, state, parents, createdAt, modifiedAt, proof, r
 
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| versionReason | String | No | Free text of the Author |
+| versionReason | String | No | Free text of the Author; not covered by the versionHash and therefore not by the Proof (RWP 7.3) |
 | parents | List of Hash | Yes | Empty for the first Version of a Record; otherwise exactly one Hash, the latest Version of the Record. OpenRWP creates no branches and no merges (C-015). No cycle (RWP 6.8.1) |
 | state | Enum | Yes | Notes: draft or finalized. Documents: draft only (C-007) |
+
+A draft Version may change (RWP 6.7.1). Saving a draft replaces its Representation and recalculates contentHash, versionHash and recordHash. A new draft Version arises only after a Version was finalised.
 
 ## Representation
 
@@ -116,8 +130,8 @@ Fields per RWP 6.2. OpenRWP uses exactly one Representation per Version.
 
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| format | MIME type | Yes | Notes: text/markdown. Documents: the ODT media type |
-| content | String | Yes | Notes: text. Documents: bytes as Base64 with padding; at most the request size of C-008 |
+| format | MIME type | Yes | Notes: application/json. Documents: the ODT media type |
+| content | JSON value or String | Yes | Notes: the Note Content. Documents: bytes as Base64 with padding; at most the request size of C-008 |
 | contentHash | Hash | Yes | Per RWP 7.4 |
 | primary | Boolean | Yes | true |
 | role | String | No | `source` |
@@ -143,7 +157,7 @@ Fields per RWP 3.1 (context, id, recordEndpoint, created, updated, currentVersio
 | recordEndpoint | List of URL | Yes | Points to the Custodian of the same installation, built from publicAddress |
 | controller | DID | Yes | The Agent DID that owns the Record |
 
-A new DID document version arises when the DID is reserved, when the first Version is saved, and when a Version is finalised (RWP 3.3).
+A new DID document version arises when the DID is reserved, when the first Version is saved, and when a Version is finalised (RWP 3.3). The version that sets currentVersionHash carries a Proof with `proofPurpose` `capabilityInvocation` (RWP 3.5).
 
 ## Local Link (Desktop Producer)
 
