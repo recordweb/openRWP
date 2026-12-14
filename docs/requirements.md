@@ -2,7 +2,7 @@
 
 ## Functional requirements (user stories)
 
-- **FR-001:** As an Implementer, I want to install OpenRWP by entering only the Namespaces, their Network and the public address of the installation, so that all components, the Schemas and the Administrator Agent exist without further manual steps.
+- **FR-001:** As an Implementer, I want to install OpenRWP by entering only the Namespaces, their Network, the public address of the installation and the address of a registry peer, so that all components, the Schemas and the Administrator Agent exist without further manual steps.
 - **FR-002:** As an Administrator, I want to receive the access key of the Administrator Agent once at installation, so that I can log in right after the installation.
 - **FR-003:** As an Administrator, I want to register an Agent, so that this Agent can log in and sign Records.
 - **FR-004:** As an Agent, I want to log in with my DID without a password, so that Producers know who creates and signs a Record.
@@ -16,7 +16,7 @@
 - **FR-012:** As a Consumer, I want to resolve a DID to its DID document, optionally for one version or one point in time, so that I learn where and how the Record is held.
 - **FR-013:** As a Consumer, I want to retrieve a Record from its record endpoint, so that I can read its content and metadata.
 - **FR-014:** As a Consumer, I want to resolve a DID through the registry network and see every resolution step with its raw response, so that I understand which party is responsible for which step.
-- **FR-015:** As a Consumer, I want to choose the Network and the peer and to name the location of my keys in the Finder, so that I can resolve Namespaces of the Test and Production networks.
+- **FR-015:** As a Consumer, I want to choose the Network and the peer in the Finder, so that I can resolve Namespaces of the Test and Production networks.
 
 ## Non-functional requirements
 
@@ -34,7 +34,7 @@
 - **C-006:** The installation creates one SchemaRecord for each Producer. Each refers to the Root SchemaRecord and has no parent Schema, because no Root Schema for Information Records exists. AgentRecords refer to the Root AgentRecord Schema. The Root Schemas are pinned to the versions listed in RWP 0.1.0, Annex A.
 - **C-007:** The content of a note is a JSON object with the fields title and text. The text is Markdown. Documents are files of the formats ODT, TXT, Markdown and PDF. They stay drafts and are not converted.
 - **C-008:** A request may carry at most 25 MB. This value is configurable.
-- **C-009:** The Finder keeps its existing login. It reads only and uses the Fabric identity whose key location the user enters in the Finder.
+- **C-009:** The Finder only reads. It uses one Fabric identity that the operator provides in a configuration file and a mounted folder on the server; the user cannot change it. The user chooses only the Network and the peer. The default Network and the default peer are the values entered at installation. The operator can switch the choice of a peer off.
 - **C-010:** The Note Producer keeps the Agent key in the browser. The Desktop Producer keeps it in a file.
 - **C-011:** Writing requires login. DID documents and Records can be read by anyone who knows the DID.
 - **C-012:** All artefacts in the repository are written in English.

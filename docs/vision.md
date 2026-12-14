@@ -24,7 +24,7 @@ statement about access protection beyond a minimum against misuse.
 - AgentRecord: Record that describes an Agent and carries its public key.
 - SchemaRecord: Record that defines a Record type; OpenRWP has one for each Producer.
 - NoteRecord: Markdown Record created with the Note Producer.
-- DocumentRecord: Record created with the Desktop Producer from a local ODT file.
+- DocumentRecord: Record created with the Desktop Producer from a local file (ODT, TXT, Markdown or PDF).
 - Version: immutable state of a Record, either draft or finalised.
 - Proof: signature of an Agent over a finalised Version.
 - DID document: resolvable description of a Record, kept as a chain of versions.
@@ -48,7 +48,7 @@ statement about access protection beyond a minimum against misuse.
 - Android client.
 - Registration of the Namespace in the registry network (precondition of the installation, not verified).
 - Access protection beyond a minimum against misuse; no access policy model.
-- Conversion of ODT to an archival format (ODT Records stay drafts).
+- Conversion of documents to an archival format (documents stay drafts).
 - Key rotation and recovery.
 
 ## Success in 12 months

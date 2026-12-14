@@ -20,9 +20,9 @@
 
 | Artifact | File | Status | Approved on |
 |---|---|---|---|
-| Vision | docs/vision.md | Approved | 2026-12-10 |
-| Requirements | docs/requirements.md | Approved | 2026-12-10 (FR-001, C-016 to C-018 changed 2026-12-14; C-019 added, FR-007 and C-007 changed 2026-12-14; FR-010, FR-011 and C-007 changed, C-020 added 2026-12-14) |
-| Entity model | docs/entity_model.md | Approved | 2026-12-10 (changed 2026-12-14; Note Content, Schema Record, Signing Key and Version changed 2026-12-14; Schema Record, Version, Representation and Local Link changed for documents 2026-12-14) |
+| Vision | docs/vision.md | Approved | 2026-12-10 (documents of any of four formats instead of ODT only, changed 2026-12-14) |
+| Requirements | docs/requirements.md | Approved | 2026-12-10 (FR-001, C-016 to C-018 changed 2026-12-14; C-019 added, FR-007 and C-007 changed 2026-12-14; FR-010, FR-011 and C-007 changed, C-020 added 2026-12-14; FR-015 and C-009 changed 2026-12-14; FR-001 and C-009 changed again 2026-12-14) |
+| Entity model | docs/entity_model.md | Approved | 2026-12-10 (changed 2026-12-14; Note Content, Schema Record, Signing Key and Version changed 2026-12-14; Schema Record, Version, Representation and Local Link changed for documents 2026-12-14; Installation and Resolution Run changed for the registry peer 2026-12-14) |
 | Use case diagram | docs/use_cases.puml, docs/use_cases.md | Approved | 2026-12-10 |
 | Spec-Review | docs/spec-review.md | Draft | |
 
@@ -30,19 +30,19 @@
 
 | ID | Name | Status | Approved on | Open points |
 |---|---|---|---|---|
-| UC-001 | Install OpenRWP | Approved | 2026-12-14 | |
+| UC-001 | Install OpenRWP | Approved | 2026-12-14 | Changed on 2026-12-14 with UC-013: the installer asks for the address of the registry peer (step 1, BR-001); the change is approved with the merge of the pull request for UC-011 to UC-013 |
 | UC-002 | Register an Agent | Approved | 2026-12-14 | Name comparison ignores upper and lower case (accepted by approval) |
 | UC-003 | Log in with an Agent DID | Approved | 2026-12-14 | |
 | UC-004 | Write a note | Approved | 2026-12-14 | Known limits (BR-006): no local copy, two windows on one note, last save wins |
 | UC-005 | Continue a note | Approved | 2026-12-14 | Drafts can be read by anyone who knows the DID (BR-006, accepted) |
 | UC-006 | Finalise and sign a note | Approved | 2026-12-14 | |
 | UC-007 | Inspect a note | Approved | 2026-12-14 | |
-| UC-008 | Store a local document | Reviewed | | Content can be read by anyone who knows the DID (BR-005, accepted) |
-| UC-009 | Store a new version of a document | Reviewed | | |
-| UC-010 | Restore a version of a document | Reviewed | | |
-| UC-011 | Resolve a DID document | Draft | | |
-| UC-012 | Retrieve a Record | Draft | | |
-| UC-013 | Follow a DID through the registry network | Draft | | Key location is entered in the Finder (C-009) |
+| UC-008 | Store a local document | Approved | 2026-12-14 | Content can be read by anyone who knows the DID (BR-005, accepted) |
+| UC-009 | Store a new version of a document | Approved | 2026-12-14 | |
+| UC-010 | Restore a version of a document | Approved | 2026-12-14 | |
+| UC-011 | Resolve a DID document | Reviewed | | |
+| UC-012 | Retrieve a Record | Reviewed | | Drafts and documents can be read by anyone who knows the DID (BR-002, accepted) |
+| UC-013 | Follow a DID through the registry network | Reviewed | | The Fabric identity is set in a file on the server (BR-001, accepted) |
 
 ## Test cases
 
@@ -67,6 +67,8 @@
 | RWP 6.1 calls every Version immutable, while RWP 6.7.1 lets a draft change | RWP | No | for the Spec-Review |
 | The content of a document is readable by anyone who knows the DID, like a draft of a note; this is explained in the documentation | UC-008 | No | accepted |
 | The existing code (client-linux, backend) differs from the specification: login with device keys and DPoP instead of the Agent DID (UC-003), Records readable only after login instead of by anyone who knows the DID (C-011), capability links, bare hashes instead of `sha256:` in fields, any file type instead of four formats, namespaces and devices registered by the Administrator instead of installation and UC-002. The code is adapted in the rebuild. The behaviour of push, list, graph and pull stays | Rebuild | Yes | decided |
+| The Finder (repository recordFinder) differs from the specification: it checks `did:rwp:` instead of the method rec, calls the production network `prod` instead of `production`, falls back to a mock resolver, refuses drafts (HTTP 403) and shows Record fields of an older RWP version (snapshotHash, payloadHash, signature). The code is adapted when the Finder moves into OpenRWP. The four steps, the choice of the Network and the peer and the raw responses stay | Rebuild | Yes | decided |
+| The Fabric identity (certificate and key) of the Finder stays in a .env file and a mounted folder, as before. It is a prerequisite of the installation (UC-001). The registry peer and the Network are entered at installation and are the defaults of the Finder. The identity is protected only by the file permissions on the host | UC-001, UC-013 | No | accepted |
 
 ## Change log / open decisions
 
@@ -105,7 +107,14 @@
 - 2026-12-14, decision (UC-010): Restoring writes a Version into the folder and changes nothing in the Record. The next storing adds a new Version after the latest Version. Before writing, the hashes of the retrieved Version are checked, as in the existing client. This check may be dropped if it proves too strict.
 - 2026-12-14, decision: The capability links of the existing code are dropped. The Android client is not built. Documents are readable like notes by anyone who knows the DID (C-011); the existing backend is adapted.
 - 2026-12-14, decision: The Desktop Producer uses the login of UC-003 with the Agent key from a file. It keeps the session in the home folder of the Author until it ends (C-014) and logs in again when needed. Device keys, DPoP and the registration of devices by the Administrator are dropped. The client uses the hash notation of RWP 0.1.0.
+- 2026-12-14, decision (UC-011 to UC-013): The Finder of the repository recordFinder moves into OpenRWP with its behaviour: four steps, raw responses, choice of the Network and the peer. UC-013 is the Finder. UC-011 and UC-012 describe step 3 and step 4 as requests of a Consumer to the Resolver and the Custodian; UC-013 uses them.
+- 2026-12-14, decision (UC-011): The Resolver supports the options versionHash and versionTime (RWP 3.6, FR-012). The Finder offers neither; a DID with a version hash resolves that version.
+- 2026-12-14, decision (UC-013): The Fabric identity stays in the configuration of the Finder (.env file and mounted folder). The Consumer does not enter a key location. FR-015 and C-009 changed accordingly. Reason: the existing code works this way, and a path entered in the browser would be a risk and more code.
+- 2026-12-14, decision (UC-001, UC-013): The installer asks for the address of a registry peer in addition to the Network (FR-001, UC-001 step 1 and BR-001). The Network and the peer entered are the defaults of the Finder (C-009, Entity model: Installation). The installer does not check that the peer answers and does not ask for the Fabric identity; the identity is a precondition of the installation.
+- 2026-12-14, decision (UC-013): The mock resolver is dropped, because it hides failures of the real Resolver. Drafts are shown as drafts, as everywhere in OpenRWP (C-011). The Finder checks no hash and no signature.
+- 2026-12-14, decision: Vision changed: documents are ODT, TXT, Markdown or PDF files; the out-of-scope entry names documents in general.
+- 2026-12-14, decision: The two temporary lines in docs/spec-check-ignore.txt are removed with the last use case.
 
 ## Next session
 
-UC-008 to UC-010 are written on branch spec/uc-008-010 (pull request). UC-004 to UC-007 are approved with the merge of pull request 3. After the merge, part 5 starts a new chat with UC-011 to UC-013 (remove the two temporary lines in docs/spec-check-ignore.txt with the last use case). Part 6 follows with the test cases and the review.
+UC-011 to UC-013 are written on branch spec/uc-011-013 (pull request). UC-008 to UC-010 are approved with the merge of pull request 4. UC-001 changed with this pull request (registry peer address). After the merge, part 6 starts a new chat with the test cases and the Spec-Review.
