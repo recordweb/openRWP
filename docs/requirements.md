@@ -44,3 +44,4 @@
 - **C-016:** The installation retrieves the Root Schemas from recordweb.org and accepts only the versions pinned in C-006.
 - **C-017:** The installation is one command on the host terminal. It asks for the values, sets up and shows the result. It shows the section for the reverse proxy and changes no configuration outside OpenRWP.
 - **C-018:** One host carries one installation of OpenRWP. The installation has one public address.
+- **C-019:** A note has at most 10,000 characters. The Note Producer shows the current number and the maximum. Above the maximum the note cannot be saved. The limit is far below the request size of C-008.

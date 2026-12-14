@@ -100,6 +100,16 @@ Notes use the SchemaRecord for notes, documents the SchemaRecord for documents, 
 
 The installation creates one Schema Record for notes and one for documents, and finalises both.
 
+## Note Metadata
+
+OpenRWP adds one extension entry (RWP 5.3) to the metadata of every note. Its `type` is the DID of the SchemaRecord for notes.
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| title | String | Yes | One line of free text; may be empty while the note has no text. Follows the first line of the text until the Author changes it (UC-004). |
+
+The title is changed in place. It is not part of any Version and therefore not covered by a Proof (RWP 5, RWP 7.3). It is covered by the recordHash.
+
 ## Version
 
 Fields per RWP 6.1 (versionHash, state, parents, createdAt, modifiedAt, proof, representations). OpenRWP adds:
@@ -110,6 +120,8 @@ Fields per RWP 6.1 (versionHash, state, parents, createdAt, modifiedAt, proof, r
 | parents | List of Hash | Yes | Empty for the first Version of a Record; otherwise exactly one Hash, the latest Version of the Record. OpenRWP creates no branches and no merges (C-015). No cycle (RWP 6.8.1) |
 | state | Enum | Yes | Notes: draft or finalized. Documents: draft only (C-007) |
 
+A draft Version may change (RWP 6.7.1). Saving a draft replaces its Representation and recalculates contentHash, versionHash and recordHash. A new draft Version arises only after a Version was finalised.
+
 ## Representation
 
 Fields per RWP 6.2. OpenRWP uses exactly one Representation per Version.
@@ -117,7 +129,7 @@ Fields per RWP 6.2. OpenRWP uses exactly one Representation per Version.
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | format | MIME type | Yes | Notes: text/markdown. Documents: the ODT media type |
-| content | String | Yes | Notes: text. Documents: bytes as Base64 with padding; at most the request size of C-008 |
+| content | String | Yes | Notes: text of at most 10,000 characters (C-019). Documents: bytes as Base64 with padding; at most the request size of C-008 |
 | contentHash | Hash | Yes | Per RWP 7.4 |
 | primary | Boolean | Yes | true |
 | role | String | No | `source` |
