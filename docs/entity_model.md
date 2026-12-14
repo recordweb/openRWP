@@ -10,6 +10,7 @@ erDiagram
     INSTALLATION ||--|{ SCHEMA_RECORD : "creates"
     AGENT ||--|{ SIGNING_KEY : "holds"
     AGENT ||--o{ LOGIN_CHALLENGE : "answers"
+    AGENT ||--o{ SESSION : "opens"
     AGENT ||--o{ RECORD : "owns"
     RECORD }o--|| SCHEMA_RECORD : "is typed by"
     RECORD ||--|{ DID_DOCUMENT_VERSION : "is described by"
@@ -31,6 +32,7 @@ erDiagram
 | noteNamespace | Namespace (UUID) | No | Same form; defaults to agentNamespace |
 | documentNamespace | Namespace (UUID) | No | Same form; defaults to agentNamespace |
 | network | Enum: test, production | Yes | One value for all three Namespaces (C-003) |
+| publicAddress | URL | Yes | A complete web address; one address for the installation (C-018) |
 | rootSchemaVersions | List of pinned versionHash | Yes | Fixed to RWP 0.1.0, Annex A, table of Root Schemas (C-006) |
 
 ## Agent
@@ -38,12 +40,12 @@ erDiagram
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | did | DID | Yes | Record DID of the AgentRecord in agentNamespace |
-| name | String | Yes | AgentRecord field `name` (RWP 12.1) |
-| agentType | Enum | Yes | One of organization, person, softwareAgent (RWP 12.1) |
-| role | Enum: administrator, author | Yes | The installation creates exactly one administrator |
+| name | String | Yes | AgentRecord field `name` (RWP 12.1); unique among registered Agents, compared without regard to upper or lower case (UC-002) |
+| agentType | Enum | Yes | Always `person` in this version (UC-002); RWP 12.1 allows organization, person, softwareAgent |
+| role | Enum: administrator, author | Yes | The installation creates exactly one administrator; every Agent registered in UC-002 is an author |
 | blocked | Boolean | No | Not used in this version |
 
-An Agent is described by an AgentRecord whose type is the Root AgentRecord Schema (C-006).
+An Agent is described by an AgentRecord whose type is the Root AgentRecord Schema (C-006). The Administrator Agent is the owner of every AgentRecord and of both Schema Records.
 
 ## Signing Key
 
@@ -63,6 +65,14 @@ The private key never appears in any Record. The public key is listed in the DID
 | nonce | String | Yes | Used at most once |
 | issuedAt | ISO 8601 | Yes | |
 | expiresAt | ISO 8601 | Yes | Later than issuedAt; duration see C-014 |
+
+## Session
+
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| agentDid | DID | Yes | Refers to a registered Agent |
+| openedAt | ISO 8601 | Yes | |
+| expiresAt | ISO 8601 | Yes | Later than openedAt; duration see C-014 |
 
 ## Record
 
@@ -130,7 +140,7 @@ Fields per RWP 3.1 (context, id, recordEndpoint, created, updated, currentVersio
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | versionHash | Hash | Yes | Per RWP 3.4, including proof |
-| recordEndpoint | List of URL | Yes | Points to the Custodian of the same installation |
+| recordEndpoint | List of URL | Yes | Points to the Custodian of the same installation, built from publicAddress |
 | controller | DID | Yes | The Agent DID that owns the Record |
 
 A new DID document version arises when the DID is reserved, when the first Version is saved, and when a Version is finalised (RWP 3.3).
