@@ -94,7 +94,7 @@ Notes use the SchemaRecord for notes, documents the SchemaRecord for documents, 
 | did | DID | Yes | Record DID in the Namespace of the Producer it serves |
 | displayName | String | Yes | RWP 13.1 |
 | allowedStates | List | Yes | Notes: draft, finalized. Documents: draft |
-| payloadFormats | Object | Yes | Notes: application/json in both states. Documents: ODT in draft |
+| payloadFormats | Object | Yes | Notes: application/json in both states. Documents: ODT, TXT, Markdown and PDF in draft (C-007) |
 | jsonSchema | Object | Yes | RWP 13.1. Notes: the schema of the Note Content. Documents: carry no JSON content |
 | signaturePolicy | Enum | Yes | Notes: owner. Documents: none |
 | recordType | DID | Yes | DID of the Root SchemaRecord; no subClassOf (C-006) |
@@ -122,7 +122,7 @@ Fields per RWP 6.1 (versionHash, state, parents, createdAt, modifiedAt, proof, r
 | parents | List of Hash | Yes | Empty for the first Version of a Record; otherwise exactly one Hash, the latest Version of the Record. OpenRWP creates no branches and no merges (C-015). No cycle (RWP 6.8.1) |
 | state | Enum | Yes | Notes: draft or finalized. Documents: draft only (C-007) |
 
-A draft Version may change (RWP 6.7.1). Saving a draft replaces its Representation and recalculates contentHash, versionHash and recordHash. A new draft Version arises only after a Version was finalised.
+A draft Version may change (RWP 6.7.1). For a note, saving a draft replaces its Representation and recalculates contentHash, versionHash and recordHash. A new draft Version of a note arises only after a Version was finalised. For a document, every storing creates a new draft Version with the latest Version as parent. The earlier drafts stay unchanged.
 
 ## Representation
 
@@ -130,7 +130,7 @@ Fields per RWP 6.2. OpenRWP uses exactly one Representation per Version.
 
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| format | MIME type | Yes | Notes: application/json. Documents: the ODT media type |
+| format | MIME type | Yes | Notes: application/json. Documents: the media type of the file (ODT, TXT, Markdown or PDF), taken from the file extension |
 | content | JSON value or String | Yes | Notes: the Note Content. Documents: bytes as Base64 with padding; at most the request size of C-008 |
 | contentHash | Hash | Yes | Per RWP 7.4 |
 | primary | Boolean | Yes | true |
@@ -157,15 +157,18 @@ Fields per RWP 3.1 (context, id, recordEndpoint, created, updated, currentVersio
 | recordEndpoint | List of URL | Yes | Points to the Custodian of the same installation, built from publicAddress |
 | controller | DID | Yes | The Agent DID that owns the Record |
 
-A new DID document version arises when the DID is reserved, when the first Version is saved, and when a Version is finalised (RWP 3.3). The version that sets currentVersionHash carries a Proof with `proofPurpose` `capabilityInvocation` (RWP 3.5).
+A new DID document version arises when the DID is reserved, when the first Version is saved, and when a Version is finalised (RWP 3.3). The version that sets currentVersionHash carries a Proof with `proofPurpose` `capabilityInvocation` (RWP 3.5). Later drafts, also of documents, create no new DID document version.
 
 ## Local Link (Desktop Producer)
 
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| filePath | String | Yes | Path of the local ODT file relative to the working folder |
+| filePath | String | Yes | Name of the file in the flat working folder (C-020) |
 | recordDid | DID | Yes | A document Record |
-| lastVersionHash | Hash | Yes | Latest Version stored from this file |
+| lastVersionHash | Hash | Yes | Latest Version of the Record that the Desktop Producer knows |
+| lastContentHash | Hash | Yes | contentHash of that Version. A file whose content differs counts as changed (UC-009 BR-004) |
+
+The Local Link is a cache in the home folder of the Author. The Custodian is authoritative.
 
 ## Resolution Run and Resolution Step (Finder, not stored)
 

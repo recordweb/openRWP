@@ -21,8 +21,8 @@
 | Artifact | File | Status | Approved on |
 |---|---|---|---|
 | Vision | docs/vision.md | Approved | 2026-12-10 |
-| Requirements | docs/requirements.md | Approved | 2026-12-10 (FR-001, C-016 to C-018 changed 2026-12-14; C-019 added, FR-007 and C-007 changed 2026-12-14) |
-| Entity model | docs/entity_model.md | Approved | 2026-12-10 (changed 2026-12-14; Note Content, Schema Record, Signing Key and Version changed 2026-12-14) |
+| Requirements | docs/requirements.md | Approved | 2026-12-10 (FR-001, C-016 to C-018 changed 2026-12-14; C-019 added, FR-007 and C-007 changed 2026-12-14; FR-010, FR-011 and C-007 changed, C-020 added 2026-12-14) |
+| Entity model | docs/entity_model.md | Approved | 2026-12-10 (changed 2026-12-14; Note Content, Schema Record, Signing Key and Version changed 2026-12-14; Schema Record, Version, Representation and Local Link changed for documents 2026-12-14) |
 | Use case diagram | docs/use_cases.puml, docs/use_cases.md | Approved | 2026-12-10 |
 | Spec-Review | docs/spec-review.md | Draft | |
 
@@ -33,13 +33,13 @@
 | UC-001 | Install OpenRWP | Approved | 2026-12-14 | |
 | UC-002 | Register an Agent | Approved | 2026-12-14 | Name comparison ignores upper and lower case (accepted by approval) |
 | UC-003 | Log in with an Agent DID | Approved | 2026-12-14 | |
-| UC-004 | Write a note | Reviewed | | Known limits (BR-006): no local copy, two windows on one note, last save wins |
-| UC-005 | Continue a note | Reviewed | | Drafts can be read by anyone who knows the DID (BR-006, accepted) |
-| UC-006 | Finalise and sign a note | Reviewed | | |
-| UC-007 | Inspect a note | Reviewed | | |
-| UC-008 | Store a local document | Draft | | |
-| UC-009 | Store a new version of a document | Draft | | |
-| UC-010 | Restore a version of a document | Draft | | |
+| UC-004 | Write a note | Approved | 2026-12-14 | Known limits (BR-006): no local copy, two windows on one note, last save wins |
+| UC-005 | Continue a note | Approved | 2026-12-14 | Drafts can be read by anyone who knows the DID (BR-006, accepted) |
+| UC-006 | Finalise and sign a note | Approved | 2026-12-14 | |
+| UC-007 | Inspect a note | Approved | 2026-12-14 | |
+| UC-008 | Store a local document | Reviewed | | Content can be read by anyone who knows the DID (BR-005, accepted) |
+| UC-009 | Store a new version of a document | Reviewed | | |
+| UC-010 | Restore a version of a document | Reviewed | | |
 | UC-011 | Resolve a DID document | Draft | | |
 | UC-012 | Retrieve a Record | Draft | | |
 | UC-013 | Follow a DID through the registry network | Draft | | Key location is entered in the Finder (C-009) |
@@ -65,6 +65,8 @@
 | The editor keeps no local copy; two windows on one note are not detected, the last save wins; an unsaved text is lost when the page is left | UC-004 | No | accepted |
 | A draft is readable by anyone who knows the DID (C-011, RWP 6.8.4); OpenRWP has no access protection for drafts; this is explained in the documentation | UC-005 | No | accepted |
 | RWP 6.1 calls every Version immutable, while RWP 6.7.1 lets a draft change | RWP | No | for the Spec-Review |
+| The content of a document is readable by anyone who knows the DID, like a draft of a note; this is explained in the documentation | UC-008 | No | accepted |
+| The existing code (client-linux, backend) differs from the specification: login with device keys and DPoP instead of the Agent DID (UC-003), Records readable only after login instead of by anyone who knows the DID (C-011), capability links, bare hashes instead of `sha256:` in fields, any file type instead of four formats, namespaces and devices registered by the Administrator instead of installation and UC-002. The code is adapted in the rebuild. The behaviour of push, list, graph and pull stays | Rebuild | Yes | decided |
 
 ## Change log / open decisions
 
@@ -97,7 +99,13 @@
 - 2026-12-14, decision (UC-006): The Author confirms once before finalising. An empty text and a text equal to the previous Version can be finalised. The finalised Version and the new DID document version are stored together or not at all. The system shows the DID of the note and the DID of the finalised Version.
 - 2026-12-14, decision (UC-006): The key of an Agent is listed in verificationMethod, assertionMethod and capabilityInvocation of its DID document, because the Proof of the DID document version needs capabilityInvocation (RWP 3.5). Entity model: Signing Key. UC-002 stays unchanged.
 - 2026-12-14, decision (UC-007): The inspection shows the data as the Resolver and the Custodian deliver them, with a raw view (JSON) of the Record, each Version and the DID document. No verification of hashes or signatures. Earlier Versions can only be viewed. The Author inspects only own notes.
+- 2026-12-14, decision (UC-008 to UC-010): The Desktop Producer is the existing Linux client. Its behaviour stays: one flat folder, one file is one Record, the file name is the key. Store (push), list, graph and restore (pull) become the use cases. The Custodian is authoritative, the local list is a cache.
+- 2026-12-14, decision (UC-008 to UC-010): Documents are files of the formats ODT, TXT, Markdown and PDF (C-007, FR-010, FR-011). They stay drafts, are not converted and have no Proof. Reason: no finalisation from the command line and no converter to PDF in the demo.
+- 2026-12-14, decision (UC-009): Every storing creates a new draft Version of a document, and earlier drafts stay unchanged. This differs from notes, where saving replaces the draft. A file can be stored only if the Desktop Producer knows the latest Version; with a newer Version on the Custodian the Author restores first. No merging.
+- 2026-12-14, decision (UC-010): Restoring writes a Version into the folder and changes nothing in the Record. The next storing adds a new Version after the latest Version. Before writing, the hashes of the retrieved Version are checked, as in the existing client. This check may be dropped if it proves too strict.
+- 2026-12-14, decision: The capability links of the existing code are dropped. The Android client is not built. Documents are readable like notes by anyone who knows the DID (C-011); the existing backend is adapted.
+- 2026-12-14, decision: The Desktop Producer uses the login of UC-003 with the Agent key from a file. It keeps the session in the home folder of the Author until it ends (C-014) and logs in again when needed. Device keys, DPoP and the registration of devices by the Administrator are dropped. The client uses the hash notation of RWP 0.1.0.
 
 ## Next session
 
-UC-004 to UC-007 are written on branch spec/uc-004-007 (pull request 3). After the merge, part 4 starts a new chat with UC-008 to UC-010, part 5 with UC-011 to UC-013 (remove the two temporary lines in docs/spec-check-ignore.txt with the last use case), part 6 with the test cases and the review.
+UC-008 to UC-010 are written on branch spec/uc-008-010 (pull request). UC-004 to UC-007 are approved with the merge of pull request 3. After the merge, part 5 starts a new chat with UC-011 to UC-013 (remove the two temporary lines in docs/spec-check-ignore.txt with the last use case). Part 6 follows with the test cases and the review.

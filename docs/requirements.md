@@ -11,8 +11,8 @@
 - **FR-007:** As an Author, I want to open one of my notes and continue a finalised note with a new version, so that corrections keep the identity and history of the Record.
 - **FR-008:** As an Author, I want to see all versions of a note and open an earlier one, so that I can follow its history.
 - **FR-009:** As an Author, I want to inspect the identity, metadata, versions, proof and DID document of a note, so that I understand what a Record contains.
-- **FR-010:** As an Author, I want to store a local ODT file as a document Record from my computer, so that a working state of local work is kept as a Record.
-- **FR-011:** As an Author, I want to store a changed ODT file as a new version and restore an earlier version into my local folder, so that local work stays traceable.
+- **FR-010:** As an Author, I want to store a local file (ODT, TXT, Markdown or PDF) as a document Record from my computer, so that a working state of local work is kept as a Record.
+- **FR-011:** As an Author, I want to store a changed local file as a new version and restore an earlier version into my local folder, so that local work stays traceable.
 - **FR-012:** As a Consumer, I want to resolve a DID to its DID document, optionally for one version or one point in time, so that I learn where and how the Record is held.
 - **FR-013:** As a Consumer, I want to retrieve a Record from its record endpoint, so that I can read its content and metadata.
 - **FR-014:** As a Consumer, I want to resolve a DID through the registry network and see every resolution step with its raw response, so that I understand which party is responsible for which step.
@@ -32,7 +32,7 @@
 - **C-004:** OpenRWP runs as one isolated Docker stack. The only interface to the host is the reverse proxy of the host. It does not join other Docker networks.
 - **C-005:** Login uses the DID of an Agent without a password. Both Producers use the same mechanism.
 - **C-006:** The installation creates one SchemaRecord for each Producer. Each refers to the Root SchemaRecord and has no parent Schema, because no Root Schema for Information Records exists. AgentRecords refer to the Root AgentRecord Schema. The Root Schemas are pinned to the versions listed in RWP 0.1.0, Annex A.
-- **C-007:** The content of a note is a JSON object with the fields title and text. The text is Markdown. ODT files stay drafts and are not converted.
+- **C-007:** The content of a note is a JSON object with the fields title and text. The text is Markdown. Documents are files of the formats ODT, TXT, Markdown and PDF. They stay drafts and are not converted.
 - **C-008:** A request may carry at most 25 MB. This value is configurable.
 - **C-009:** The Finder keeps its existing login. It reads only and uses the Fabric identity whose key location the user enters in the Finder.
 - **C-010:** The Note Producer keeps the Agent key in the browser. The Desktop Producer keeps it in a file.
@@ -45,3 +45,4 @@
 - **C-017:** The installation is one command on the host terminal. It asks for the values, sets up and shows the result. It shows the section for the reverse proxy and changes no configuration outside OpenRWP.
 - **C-018:** One host carries one installation of OpenRWP. The installation has one public address.
 - **C-019:** The title of a note has at most 500 characters and the text at most 10,000 characters. The Note Producer shows the current number and the maximum of the text. Above a maximum the note cannot be saved. The limits are far below the request size of C-008.
+- **C-020:** The Desktop Producer works on one flat folder of the Author. One file in the folder is one document Record, and its file name is its key. Names that start with a dot are ignored. Sub folders and symbolic links are rejected.
