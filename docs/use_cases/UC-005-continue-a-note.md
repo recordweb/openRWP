@@ -7,7 +7,7 @@
 **Primary Actor:** Author
 **Goal:** The Author has opened one of the Author's notes and continues writing, so that corrections keep the identity and the history of the note.
 **Trigger:** The Author opens the list of the Author's notes in the Note Producer.
-**Status:** Reviewed
+**Status:** Approved
 **Requirements:** [FR-007, C-011, C-015, C-019](../requirements.md)
 
 ## Preconditions
@@ -19,10 +19,10 @@
 1. The Author opens the list of the Author's notes.
 2. The system shows the notes that the Author owns, the latest change first (BR-001).
 3. The Author selects a note.
-4. The system opens the note in the editor with its title, the text of its latest Version, the number of characters and the maximum (BR-002).
+4. The system opens the note in the editor with its title, the text of its latest Version, the number of characters and the maximum (BR-002, BR-006).
 5. The Author changes the text or the title.
-6. The system saves the change (BR-003, BR-005). If the latest Version is finalised, the system creates a new draft Version and shows the field for the reason (BR-004).
-7. The system shows that the change is saved.
+6. The system saves the change (BR-003, BR-004, BR-005).
+7. The system shows that the change is saved (BR-004).
 8. The Author repeats steps 5 to 7 until the Author leaves the note.
 
 ## Alternative Flows
@@ -97,7 +97,7 @@ A Version that is finalised does not change. When the title or the text of such 
 
 ### BR-004: Reason for the change
 
-When a new draft arises, the editor shows the field "Reason for this change" next to the text. The field does not block writing. The Author may leave it empty, and may fill in or change it until the draft is finalised. The text is kept as the reason of the draft. It is not part of the data that a signature covers. The field is not shown for the first draft of a note (UC-004).
+When a new draft arises, the editor shows the field "Reason for this change" next to the text together with the message that the change is saved. The field does not block writing. The Author may leave it empty, and may fill in or change it until the draft is finalised. The text is kept as the reason of the draft. It is not part of the data that a signature covers. The field is not shown for the first draft of a note (UC-004).
 
 ### BR-005: Saving
 

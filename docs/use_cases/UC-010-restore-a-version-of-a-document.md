@@ -7,8 +7,8 @@
 **Primary Actor:** Author
 **Goal:** The Author has written a Version of a document into the document folder, so that the Author can work with this state again.
 **Trigger:** The Author chooses to restore a stored document.
-**Status:** Reviewed
-**Requirements:** [FR-011, C-007, C-010, C-011, C-015, C-020](../requirements.md)
+**Status:** Approved
+**Requirements:** [FR-011, C-007, C-010, C-011, C-015, C-020, C-021](../requirements.md)
 
 ## Preconditions
 
@@ -20,10 +20,11 @@
 1. The Author names the stored file that is to be restored.
 2. The system shows the Versions of the document (BR-001).
 3. The Author selects a Version, or takes the latest Version (BR-002).
-4. The system checks that the file has no changes that are not stored (BR-003).
-5. The system retrieves the Version from the Custodian and checks its hashes (BR-004).
-6. The system writes the content of the Version into the file in the document folder (BR-005).
-7. The system shows that the file is restored and which Version it holds (BR-005).
+4. The system validates that the file has no changes that are not stored (BR-003).
+5. The system retrieves the Version from the Custodian.
+6. The system validates that the hashes of the retrieved Version match its content (BR-004).
+7. The system writes the content of the Version into the file in the document folder (BR-005).
+8. The system shows that the file is restored and which Version it holds (BR-005).
 
 ## Alternative Flows
 
@@ -54,7 +55,7 @@
 
 ### A4: Hashes do not match
 
-**Trigger:** The system finds that the hashes of the retrieved Version do not match its content (step 5)
+**Trigger:** The system finds that the hashes of the retrieved Version do not match its content (step 6)
 **Flow:**
 
 1. The system writes nothing and informs the Author that the data of the Custodian is not correct (BR-004).
@@ -62,7 +63,7 @@
 
 ### A5: Session has ended
 
-**Trigger:** The system finds that the session has ended (steps 2-5)
+**Trigger:** The system finds that the session has ended (steps 2-6)
 **Flow:**
 
 1. The system informs the Author that a new login is needed (UC-003).
@@ -89,7 +90,7 @@ The list shows the Versions from the oldest to the newest. For each Version it s
 
 ### BR-002: Selection
 
-The Author selects a Version by its hash, or by the beginning of its hash if this is unique and has at least 8 characters. Without a selection the latest Version is restored. A missing file is restored the same way.
+The Author selects a Version by its hash, or by the beginning of its hash if this is unique and has at least the length of C-021. Without a selection the latest Version is restored. A missing file is restored the same way.
 
 ### BR-003: Changes that are not stored
 

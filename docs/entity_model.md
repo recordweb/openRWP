@@ -86,7 +86,7 @@ The private key never appears in any Record. The public key is listed in the DID
 | recordHash | Hash | Yes | Per RWP 7.2; recalculated after every change |
 | status | Enum: reserved, draft, finalised | Yes | Derived: reserved without Version; finalised if at least one Version is finalised |
 
-Notes use the SchemaRecord for notes, documents the SchemaRecord for documents, Agents the Root AgentRecord Schema.
+Notes use the SchemaRecord for notes, documents the SchemaRecord for documents, Agents the Root AgentRecord Schema. A reserved DID has a DID document but no Record: its record endpoint answers that there is no Record yet and returns no Record (RWP 3.8).
 
 ## Schema Record
 
@@ -108,8 +108,8 @@ The content of a note is one JSON object. It is the content of the single Repres
 
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| title | String | Yes | At most 500 characters (C-019); may be empty. Follows the first line of the text until the Author changes it (UC-004) |
-| text | String | Yes | Markdown; at most 10,000 characters (C-019); may be empty |
+| title | String | Yes | At most the maximum of C-019; may be empty. Follows the first line of the text until the Author changes it (UC-004) |
+| text | String | Yes | Markdown; at most the maximum of C-019; may be empty |
 
 No other fields are allowed. The title is part of the Version and therefore covered by the Proof.
 
@@ -180,4 +180,4 @@ The Local Link is a cache in the home folder of the Author. The Custodian is aut
 | peer | host and port | No | Defaults to the registry peer of the Installation (C-009) |
 | stepNumber | Integer | Yes | 1 input, 2 registry lookup, 3 DID document, 4 Record |
 | rawResponse | Text | Yes | Unmodified response of the step |
-| outcome | Enum: success, failure | Yes | |
+| outcome | Enum: success, failure, reserved | Yes | `reserved`: the DID has a DID document but no Record yet (RWP 3.8); only possible in step 4 |

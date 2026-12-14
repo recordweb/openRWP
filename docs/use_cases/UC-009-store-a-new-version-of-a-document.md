@@ -7,7 +7,7 @@
 **Primary Actor:** Author
 **Goal:** The Author has stored the changed content of a known file as a new Version of its Record, so that local work stays traceable.
 **Trigger:** The Author chooses to store a file that is already stored.
-**Status:** Reviewed
+**Status:** Approved
 **Requirements:** [FR-011, C-007, C-008, C-010, C-011, C-015, C-020](../requirements.md)
 
 ## Preconditions
@@ -18,11 +18,12 @@
 ## Main Success Scenario
 
 1. The Author names a stored file in the document folder. The Author can first look at the list of the files and their states (BR-004).
-2. The system checks the file name, the format and the size of the file (UC-008 BR-001).
-3. The system asks the Custodian for the latest Version of the Record and checks that it is the latest Version that the Desktop Producer knows (BR-001).
-4. The system checks that the content of the file differs from the content of this Version (BR-002).
-5. The system saves the content of the file as a new draft Version after the latest Version (BR-003).
-6. The system shows the DID of the document and the hash of the new Version (BR-005).
+2. The system validates that the file name, the format and the size of the file meet the rules (UC-008 BR-001).
+3. The system asks the Custodian for the latest Version of the Record (BR-001).
+4. The system validates that this is the latest Version that the Desktop Producer knows (BR-001).
+5. The system validates that the content of the file differs from the content of this Version (BR-002).
+6. The system saves the content of the file as a new draft Version after the latest Version (BR-003).
+7. The system shows the DID of the document and the hash of the new Version (BR-005).
 
 ## Alternative Flows
 
@@ -34,23 +35,15 @@
 1. The system informs the Author which rule the file does not meet.
 2. Use case ends.
 
-### A2: File is not stored yet
+### A2: Custodian holds a newer Version
 
-**Trigger:** The system finds that the file is not stored yet (step 1)
-**Flow:**
-
-1. The system continues with UC-008 for this file.
-2. Use case ends.
-
-### A3: Custodian holds a newer Version
-
-**Trigger:** The system finds that the Custodian holds a newer Version than the Desktop Producer knows (step 3)
+**Trigger:** The system finds that the Custodian holds a newer Version than the Desktop Producer knows (step 4)
 **Flow:**
 
 1. The system informs the Author that a newer Version exists and that the file must be restored first (UC-010, BR-001).
 2. Use case ends.
 
-### A4: Custodian does not know the Record
+### A3: Custodian does not know the Record
 
 **Trigger:** The system finds that the Custodian does not know the Record of the file (step 3)
 **Flow:**
@@ -58,17 +51,17 @@
 1. The system informs the Author that the Record does not exist and stores nothing.
 2. Use case ends.
 
-### A5: Content is unchanged
+### A4: Content is unchanged
 
-**Trigger:** The system finds that the content equals the content of the latest known Version (step 4)
+**Trigger:** The system finds that the content equals the content of the latest known Version (step 5)
 **Flow:**
 
 1. The system informs the Author that there is nothing to store and creates no Version (BR-002).
 2. Use case ends.
 
-### A6: Session has ended or storing fails
+### A5: Session has ended or storing fails
 
-**Trigger:** The system finds that the session has ended or that the Version cannot be stored (steps 3-5)
+**Trigger:** The system finds that the session has ended or that the Version cannot be stored (steps 3-6)
 **Flow:**
 
 1. The system informs the Author that nothing was stored and why.

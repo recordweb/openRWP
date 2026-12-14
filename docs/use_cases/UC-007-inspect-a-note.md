@@ -7,7 +7,7 @@
 **Primary Actor:** Author
 **Goal:** The Author has seen the identity, the metadata, the Versions, the Proofs and the DID document of one of the Author's notes, so that the Author understands what a Record contains.
 **Trigger:** The Author chooses to inspect a note in the list of the Author's notes.
-**Status:** Reviewed
+**Status:** Approved
 **Requirements:** [FR-008, FR-009, C-011](../requirements.md)
 
 ## Preconditions
@@ -30,10 +30,10 @@
 
 ### A1: Note has no Version
 
-**Trigger:** The system finds that the note has no Version yet (step 2)
+**Trigger:** The system finds that the Custodian holds no Record for the note yet, because its DID is reserved (step 2)
 **Flow:**
 
-1. The system shows the identity, the metadata and the DID document, and informs the Author that the note has no Version yet.
+1. The system shows the DID, the state "no text", the owner and the DID document with its history, and informs the Author that the note has no Version yet (BR-002).
 2. Use case ends.
 
 ### A2: Data cannot be retrieved
@@ -56,7 +56,7 @@
 
 ### Success Postconditions
 
-- The Author has seen the identity, the metadata, the Versions, the Proofs and the DID document of the note.
+- The Author has seen the identity, the metadata, the Versions, the Proofs and the DID document of the note, as far as they exist.
 - No Record, Version or DID document was changed.
 
 ### Failure Postconditions
@@ -71,7 +71,7 @@ The system shows the data as the Resolver and the Custodian deliver them to any 
 
 ### BR-002: Identity and metadata
 
-The identity shows the DID, the title, the owner, the DID of the Schema and the state: no text, draft, finalised, or finalised with a newer draft. The metadata shows the core metadata of the Record as stored.
+The identity shows the DID, the title, the owner, the DID of the Schema and the state: no text, draft, finalised, or finalised with a newer draft. The metadata shows the core metadata of the Record as stored. For a note without Version there is no Record and therefore no title, Schema or metadata. The DID, the owner and the DID document are shown.
 
 ### BR-003: Versions
 
