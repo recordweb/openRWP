@@ -7,7 +7,7 @@
 **Primary Actor:** Author
 **Goal:** The Author has stored a file from the document folder as a new document Record with its first Version, so that this working state is kept as a Record.
 **Trigger:** The Author chooses to store a file that is not yet stored.
-**Status:** Reviewed
+**Status:** Approved
 **Requirements:** [FR-010, C-007, C-008, C-010, C-011, C-020](../requirements.md)
 
 ## Preconditions
@@ -18,8 +18,8 @@
 ## Main Success Scenario
 
 1. The Author names a file in the document folder that is to be stored.
-2. The system checks the file name, the format and the size of the file (BR-001).
-3. The system finds that the file is not yet stored (BR-002).
+2. The system validates that the file name, the format and the size of the file meet the rules (BR-001).
+3. The system validates that the file is not yet stored (BR-002).
 4. The system creates the document Record in the document Namespace with a new DID (BR-003).
 5. The system saves the content of the file as the first Version of the Record, a draft (BR-004).
 6. The system shows the DID of the document and the hash of the Version (BR-005).
@@ -80,7 +80,7 @@
 
 ### BR-001: Allowed files
 
-The file lies directly in the document folder. A name that starts with a dot, a sub folder and a symbolic link are not allowed (C-020). The format is one of ODT, TXT, Markdown and PDF, recognised by the file extension (C-007). The request with the content is at most as large as C-008 allows. Because the content is sent in an encoding that adds one third, a file can be about 18 MB large.
+The file lies directly in the document folder. A name that starts with a dot, a sub folder and a symbolic link are not allowed (C-020). The format is one of ODT, TXT, Markdown and PDF, recognised by the file extension (C-007). The request with the content is at most as large as C-008 allows. The content is sent in an encoding that adds one third, so a file must be smaller than the limit of C-008.
 
 ### BR-002: File and Record
 

@@ -7,8 +7,8 @@
 **Primary Actor:** Consumer
 **Goal:** The Consumer has resolved a DID in the Finder through all four steps and has seen each step with its raw response, so that the Consumer understands which party is responsible for which step.
 **Trigger:** The Consumer enters a DID in the Finder and starts the resolution.
-**Status:** Reviewed
-**Requirements:** [FR-012, FR-013, FR-014, FR-015, C-001, C-002, C-003, C-009, C-011](../requirements.md)
+**Status:** Approved
+**Requirements:** [FR-012, FR-013, FR-014, FR-015, C-001, C-002, C-003, C-009, C-011, C-021](../requirements.md)
 
 ## Preconditions
 
@@ -18,7 +18,7 @@
 ## Main Success Scenario
 
 1. The Consumer enters a DID. The Consumer can choose the Network and enter a peer (BR-001).
-2. The system checks the DID and takes the Namespace from it (BR-002). This is step 1 of the resolution.
+2. The system validates that the DID is valid and takes its Namespace (BR-002). This is step 1 of the resolution.
 3. The system asks the registry network for the resolver endpoint of the Namespace (BR-003). This is step 2.
 4. The system retrieves the DID document from the Resolver at this endpoint, as in UC-011 (BR-004). This is step 3.
 5. The system retrieves the Record from the record endpoint of the DID document, as in UC-012 (BR-004). This is step 4.
@@ -67,6 +67,14 @@
 1. The system shows steps 1 to 3 with the DID document and step 4 with the failure or the note that no record endpoint exists.
 2. Use case ends.
 
+### A6: DID has no Record yet
+
+**Trigger:** The system finds that the Custodian answers that the DID has no Record yet (step 5)
+**Flow:**
+
+1. The system shows steps 1 to 3 with the DID document and step 4 with the note that the DID is reserved and has no Record yet (BR-006).
+2. Use case ends.
+
 ## Postconditions
 
 ### Success Postconditions
@@ -96,7 +104,7 @@ The system only reads from the registry network. It evaluates the function Resol
 
 ### BR-004: Requests to Resolver and Custodian
 
-The system sends the DID as the Consumer entered it. A DID with a version hash resolves that version (UC-011 BR-003). The Finder offers no point in time. A request to the Resolver or the Custodian waits at most 4 seconds. The operator can change this time. The requests need no login (C-011).
+The system sends the DID as the Consumer entered it. A DID with a version hash resolves that version (UC-011 BR-003). The Finder offers no point in time. A request to the Resolver or the Custodian waits at most the time of C-021. The requests need no login (C-011).
 
 ### BR-005: Result
 
@@ -104,4 +112,4 @@ The result shows the DID, the Schema, the state, the owner and the hash of the R
 
 ### BR-006: Steps and raw responses
 
-The steps are 1 input, 2 registry lookup, 3 DID document and 4 Record. Each step shows its request, the unmodified response and its outcome, success or failure. The Finder stores nothing.
+The steps are 1 input, 2 registry lookup, 3 DID document and 4 Record. Each step shows its request, the unmodified response and its outcome: success, failure or, for a DID that has no Record yet, reserved. The Finder stores nothing.
