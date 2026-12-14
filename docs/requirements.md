@@ -2,7 +2,7 @@
 
 ## Functional requirements (user stories)
 
-- **FR-001:** As an Implementer, I want to install OpenRWP by entering only the Namespaces and their Network, so that all components, the Schemas and the Administrator Agent exist without further manual steps.
+- **FR-001:** As an Implementer, I want to install OpenRWP by entering only the Namespaces, their Network and the public address of the installation, so that all components, the Schemas and the Administrator Agent exist without further manual steps.
 - **FR-002:** As an Administrator, I want to receive the access key of the Administrator Agent once at installation, so that I can log in right after the installation.
 - **FR-003:** As an Administrator, I want to register an Agent, so that this Agent can log in and sign Records.
 - **FR-004:** As an Agent, I want to log in with my DID without a password, so that Producers know who creates and signs a Record.
@@ -41,3 +41,6 @@
 - **C-013:** Up to three Namespaces can be entered: one each for Agents, notes and documents. An unset Namespace defaults to the first one entered.
 - **C-014:** A login challenge is valid for 5 minutes. A login is valid for 8 hours.
 - **C-015:** OpenRWP creates the Versions of a Record only as a simple chain. A Version has at most one predecessor and at most one successor.
+- **C-016:** The installation retrieves the Root Schemas from recordweb.org and accepts only the versions pinned in C-006.
+- **C-017:** The installation is one command on the host terminal. It asks for the values, sets up and shows the result. It shows the section for the reverse proxy and changes no configuration outside OpenRWP.
+- **C-018:** One host carries one installation of OpenRWP. The installation has one public address.
