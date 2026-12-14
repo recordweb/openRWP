@@ -104,11 +104,11 @@ The system only reads from the registry network. It evaluates the function Resol
 
 ### BR-004: Requests to Resolver and Custodian
 
-The system sends the DID as the Consumer entered it. A DID with a version hash resolves that version (UC-011 BR-003). The Finder offers no point in time. A request to the Resolver or the Custodian waits at most the time of C-021. The requests need no login (C-011).
+The system sends the DID as the Consumer entered it, with its hash segment if there is one. The Finder sends no resolver option and offers no point in time, so the Resolver returns the latest DID document version (UC-011 BR-003). A hash segment in the DID names a Version of the Record (RWP 4.6) and does not choose a DID document version. A request to the Resolver or the Custodian waits at most the time of C-021. The requests need no login (C-011).
 
 ### BR-005: Result
 
-The result shows the DID, the Schema, the state, the owner and the hash of the Record, and the list of its Versions with state, hash, predecessor and Proof. A draft is shown as a draft. The content of the latest Version is shown as text if it is JSON, plain text or Markdown. For ODT and PDF the Finder shows only the format and the size. The Finder checks no hash and no signature.
+The result shows the DID, the Schema, the state, the owner and the hash of the Record, and the list of its Versions with state, hash, predecessor and Proof. A draft is shown as a draft. If the DID has a version hash, the list marks the Version with this hash. The content of the latest Version is shown as text if it is JSON, plain text or Markdown. For ODT and PDF the Finder shows only the format and the size. The Finder checks no hash and no signature.
 
 ### BR-006: Steps and raw responses
 

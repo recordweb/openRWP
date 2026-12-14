@@ -72,7 +72,7 @@
 
 ### BR-001: Request
 
-The request needs no login (C-011). The DID has the method rec (C-001). The Consumer can add the option versionHash (the prefix `sha256:` and 64 characters) or the option versionTime (ISO 8601), not both (RWP 3.7).
+The request needs no login (C-011). The DID has the method rec (C-001). The Consumer can add the option versionHash or the option versionTime (ISO 8601), not both (RWP 3.7). The option versionHash is the hash of a DID document version, with the prefix `sha256:` and 64 characters (RWP 3.4). It is not the hash of a Version of the Record. A hash segment in the DID itself has no prefix and names a Version of the Record (RWP 4.6). It does not choose a DID document version.
 
 ### BR-002: Validation of the request
 
@@ -80,7 +80,7 @@ The Resolver validates the syntax of the DID and of the options.
 
 ### BR-003: Choice of the version
 
-Without an option the Resolver returns the latest DID document version. With versionHash it returns exactly that version. With versionTime it returns the version with the latest `updated` that is not later than the given time (RWP 3.7).
+Without an option the Resolver returns the latest DID document version. With versionHash it returns exactly that DID document version. With versionTime it returns the version with the latest `updated` that is not later than the given time (RWP 3.7).
 
 ### BR-004: Answer
 
