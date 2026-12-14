@@ -29,6 +29,6 @@ Test data used in all test cases: Agent Namespace `7d3f2a9e-4b1c-4e8a-9c52-1f6a0
 - The installation took at most the time of NFR-001 from the first command to the login in step 4.
 - The Administrator Agent and the Agent Anna Muster can be resolved. The note has one finalised Version with a Proof of Anna Muster and no draft.
 - The DID document of the note names the finalised Version as current and carries a Proof.
-- The Record of step 12 holds one finalised Version with the title `# Meeting notes`, hence the text of step 8 unchanged.
+- The Record of step 12 holds one finalised Version with the title `# Meeting notes` and the text of step 8 unchanged.
 - The Finder shows four steps, each with its raw response, and the Record with its Version.
 - Every hash matches the test vectors (NFR-002). The Resolver answered each request of this test case within the time of NFR-003.
