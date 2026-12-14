@@ -31,8 +31,9 @@ erDiagram
 | agentNamespace | Namespace (UUID) | Yes | Canonical lowercase UUID version 4 (RWP 4.4) |
 | noteNamespace | Namespace (UUID) | No | Same form; defaults to agentNamespace |
 | documentNamespace | Namespace (UUID) | No | Same form; defaults to agentNamespace |
-| network | Enum: test, production | Yes | One value for all three Namespaces (C-003) |
+| network | Enum: test, production | Yes | One value for all three Namespaces (C-003); default Network of the Finder |
 | publicAddress | URL | Yes | A complete web address; one address for the installation (C-018) |
+| registryPeer | host and port | Yes | Form `host:port`; default peer of the Finder (C-009); not checked for an answer at installation |
 | rootSchemaVersions | List of pinned versionHash | Yes | Fixed to RWP 0.1.0, Annex A, table of Root Schemas (C-006) |
 
 ## Agent
@@ -176,7 +177,7 @@ The Local Link is a cache in the home folder of the Author. The Custodian is aut
 |---|---|---|---|
 | inputDid | DID | Yes | Valid Record DID |
 | network | Enum: test, production | Yes | Chosen in the Finder |
-| peer | host and port | No | Defaults to the configured peer (C-009) |
+| peer | host and port | No | Defaults to the registry peer of the Installation (C-009) |
 | stepNumber | Integer | Yes | 1 input, 2 registry lookup, 3 DID document, 4 Record |
 | rawResponse | Text | Yes | Unmodified response of the step |
 | outcome | Enum: success, failure | Yes | |

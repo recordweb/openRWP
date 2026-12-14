@@ -13,7 +13,7 @@
 ## Preconditions
 
 - The Namespace of the DID is registered in the registry network of the chosen Network. OpenRWP does not verify this (C-002).
-- The operator has set the Fabric identity and the default peer of the Finder in the configuration of the Finder (BR-001).
+- The Implementer has entered the Network and the registry peer at installation (UC-001), and the Fabric identity is in the configuration of the Finder (BR-001).
 
 ## Main Success Scenario
 
@@ -84,7 +84,7 @@
 
 ### BR-001: Choice of Network and peer
 
-The Consumer chooses the Network, Test or Production (C-003). The operator sets the default. The Consumer can enter a peer as host and port, for example `peer0.example.org:7051`. A small control next to the title opens the field for it. The peer stays in the browser until the Consumer resets it. If the Consumer enters none, the default peer of the operator is used. The operator can switch the choice of a peer off. The Fabric identity, the channel and the chaincode are fixed in the configuration of the Finder (a file on the server) and the Consumer cannot change them (C-009). The installation (UC-001) does not ask for them.
+The Consumer chooses the Network, Test or Production (C-003). The default is the Network entered at installation. The Consumer can enter a peer as host and port, for example `peer0.example.org:7051`. A small control next to the title opens the field for it. The peer stays in the browser until the Consumer resets it. If the Consumer enters none, the default peer is used, which is the registry peer entered at installation (UC-001 BR-001). The operator can switch the choice of a peer off. The Fabric identity, the channel and the chaincode are fixed in the configuration of the Finder (a file on the server and a mounted folder) and the Consumer cannot change them (C-009). The installation does not ask for them.
 
 ### BR-002: Input
 
