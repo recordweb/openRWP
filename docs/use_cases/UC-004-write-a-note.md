@@ -7,8 +7,8 @@
 **Primary Actor:** Author
 **Goal:** The Author has a note whose content is kept as a draft, so that the work is not lost before the note is finalised.
 **Trigger:** The Author chooses to create a new note in the Note Producer.
-**Status:** Reviewed
-**Requirements:** [FR-005, C-007, C-010, C-011, C-014, C-019](../requirements.md)
+**Status:** Approved
+**Requirements:** [FR-005, C-007, C-010, C-011, C-014, C-019, C-021](../requirements.md)
 
 ## Preconditions
 
@@ -21,9 +21,10 @@
 2. The system creates the note without content in the note Namespace and shows its DID (BR-001).
 3. The system shows an empty editor with the title, the number of characters and the maximum (BR-005).
 4. The Author types text or changes the title.
-5. The system checks the length and saves the content as the draft of the note (BR-002, BR-003, BR-004).
-6. The system shows that the content is saved.
-7. The Author repeats steps 4 to 6 until the Author leaves the note.
+5. The system validates that the title and the text are not longer than their maximum (BR-005).
+6. The system saves the content as the draft of the note (BR-002, BR-003, BR-004).
+7. The system shows that the content is saved.
+8. The Author repeats steps 4 to 7 until the Author leaves the note.
 
 ## Alternative Flows
 
@@ -46,7 +47,7 @@
 
 ### A3: Session ends soon
 
-**Trigger:** The session ends in 5 minutes (steps 4-6)
+**Trigger:** The system finds that the session ends within the notice time of C-021 (steps 4-7)
 **Flow:**
 
 1. The system shows a notice with a link to log in again (UC-003). The notice does not extend the session.
@@ -55,17 +56,17 @@
 
 ### A4: Session has ended
 
-**Trigger:** The system finds that the session has ended (step 5)
+**Trigger:** The system finds that the session has ended (step 6)
 **Flow:**
 
 1. The system informs the Author that the content is not saved and that a new login is needed.
 2. The Author logs in again (UC-003).
 3. The system saves the content that is still in the editor (BR-002, BR-006).
-4. Use case continues at step 6.
+4. Use case continues at step 7.
 
 ### A5: Saving fails
 
-**Trigger:** The system finds that the content cannot be saved (step 5)
+**Trigger:** The system finds that the content cannot be saved (step 6)
 **Flow:**
 
 1. The system shows that the content is not saved.
@@ -74,7 +75,7 @@
 
 ### A6: Author leaves with unsaved changes
 
-**Trigger:** The Author closes or leaves the page while changes are not yet saved (steps 4-6)
+**Trigger:** The Author closes or leaves the page while changes are not yet saved (steps 4-7)
 **Flow:**
 
 1. The system saves the open changes at once. If this is not possible, the system warns the Author that the last changes are not saved (BR-006).
@@ -99,11 +100,11 @@
 
 ### BR-001: Note identity
 
-The note exists as soon as the Author chooses to create it, and its DID is created in the note Namespace. The DID is not reused, also if the Author leaves without typing. Until the first save the note has no Version.
+The note exists as soon as the Author chooses to create it, and its DID is created in the note Namespace. The DID is not reused, also if the Author leaves without typing. Until the first save the note has no Version and its DID is reserved. The note appears in the list of the Author's notes from the moment it exists, also without content (UC-005 BR-001).
 
 ### BR-002: Autosave
 
-There is no Save button. The system saves 3 seconds after the last input and in any case 3 seconds after the first change that is not yet saved. One save runs at a time, and the newest content waits for the end of the running save. Nothing is saved if the content has not changed. The editor shows whether the content is being saved, is saved or is not saved.
+There is no Save button. The system saves at the intervals defined in C-021. One save runs at a time, and the newest content waits for the end of the running save. Nothing is saved if the content has not changed. The editor shows whether the content is being saved, is saved or is not saved.
 
 ### BR-003: Draft
 
@@ -115,7 +116,7 @@ The title is a field of the content of the note and therefore part of the Versio
 
 ### BR-005: Maximum
 
-The title has at most 500 characters and the text at most 10,000 characters (C-019). The editor shows the current number and the maximum of the text.
+The title and the text have a maximum number of characters (C-019). The editor shows the current number and the maximum of the text.
 
 ### BR-006: Known limits
 

@@ -7,7 +7,7 @@
 **Primary Actor:** Author
 **Goal:** The Author has finalised the draft of a note and signed it, so that its content is cryptographically secured and attributable to the Author.
 **Trigger:** The Author chooses to finalise the note in the editor.
-**Status:** Reviewed
+**Status:** Approved
 **Requirements:** [FR-006, C-007, C-010, C-011, C-015, C-019](../requirements.md)
 
 ## Preconditions
@@ -21,21 +21,13 @@
 2. The system saves any change that is not yet saved (UC-004 BR-002).
 3. The system asks the Author to confirm that the finalised Version cannot be changed afterwards (BR-001).
 4. The Author confirms.
-5. The system checks that the draft meets the conditions for finalisation (BR-002).
+5. The system validates that the draft meets the conditions for finalisation (BR-002).
 6. The system finalises the draft, signs it with the key of the Author and publishes a new version of the DID document of the note (BR-003, BR-004, BR-006).
 7. The system shows the Author the DID of the note, the DID of the finalised Version and the state "finalised" (BR-005).
 
 ## Alternative Flows
 
-### A1: Note has no draft
-
-**Trigger:** The system finds that the note has no draft, because it has no text yet or its latest Version is already finalised (step 1)
-**Flow:**
-
-1. The system informs the Author that there is nothing to finalise.
-2. Use case ends.
-
-### A2: Author does not confirm
+### A1: Author does not confirm
 
 **Trigger:** The Author cancels the confirmation (step 4)
 **Flow:**
@@ -43,7 +35,7 @@
 1. The system leaves the draft unchanged.
 2. Use case ends.
 
-### A3: Draft does not meet the conditions
+### A2: Draft does not meet the conditions
 
 **Trigger:** The system finds that the draft does not meet the conditions of BR-002 (step 5)
 **Flow:**
@@ -51,7 +43,7 @@
 1. The system informs the Author which condition is not met.
 2. Use case ends.
 
-### A4: Signing is not possible
+### A3: Signing is not possible
 
 **Trigger:** The system finds that the key of the Author is not available in the browser or is not listed in the current DID document of the Author (step 6)
 **Flow:**
@@ -59,7 +51,7 @@
 1. The system informs the Author that the note cannot be signed.
 2. Use case ends.
 
-### A5: Session has ended
+### A4: Session has ended
 
 **Trigger:** The system finds that the session has ended (steps 2-6)
 **Flow:**
@@ -67,7 +59,7 @@
 1. The system informs the Author that a new login is needed.
 2. Use case ends.
 
-### A6: Finalising fails
+### A5: Finalising fails
 
 **Trigger:** The system finds that the finalised Version or the new DID document version cannot be stored (step 6)
 **Flow:**
@@ -99,7 +91,7 @@ Before finalising, the system asks once. A finalised Version is not reverted. A 
 
 ### BR-002: Conditions for finalisation
 
-The note has a draft. The title has at most 500 characters and the text at most the number of characters of C-019. The content meets the Schema of the note. The Author is the owner of the note. An empty text and a text equal to the previous finalised Version are allowed (UC-005 BR-003).
+The title and the text are within the maximum of C-019. The content meets the Schema of the note. The Author is the owner of the note. An empty text and a text equal to the previous finalised Version are allowed (UC-005 BR-003).
 
 ### BR-003: Finalised Version
 
