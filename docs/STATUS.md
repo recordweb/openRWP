@@ -31,8 +31,8 @@
 
 | ID | Name | Status | Approved on | Open points |
 |---|---|---|---|---|
-| UC-001 | Install OpenRWP | Approved | 2026-12-14 | Registry peer address added with UC-013 |
-| UC-002 | Register an Agent | Approved | 2026-12-14 | Name comparison ignores upper and lower case (accepted by approval) |
+| UC-001 | Install OpenRWP | Approved | 2026-12-14 | Registry peer address added with UC-013; hash of the first DID document version of the Administrator Agent is not shown yet (see below) |
+| UC-002 | Register an Agent | Approved | 2026-12-14 | Name comparison ignores upper and lower case (accepted by approval); signing of the AgentRecord by the Administrator not stated (see below) |
 | UC-003 | Log in with an Agent DID | Approved | 2026-12-14 | |
 | UC-004 | Write a note | Approved | 2026-12-14 | Known limits (BR-006): no local copy, two windows on one note, last save wins |
 | UC-005 | Continue a note | Approved | 2026-12-14 | Drafts can be read by anyone who knows the DID (BR-006, accepted) |
@@ -41,9 +41,9 @@
 | UC-008 | Store a local document | Approved | 2026-12-14 | Content can be read by anyone who knows the DID (BR-005, accepted) |
 | UC-009 | Store a new version of a document | Approved | 2026-12-14 | |
 | UC-010 | Restore a version of a document | Approved | 2026-12-14 | |
-| UC-011 | Resolve a DID document | Approved | 2026-12-14 | |
+| UC-011 | Resolve a DID document | Approved | 2026-12-14 | Corrected: the option versionHash is the hash of a DID document version |
 | UC-012 | Retrieve a Record | Approved | 2026-12-14 | Drafts and documents can be read by anyone who knows the DID (BR-002, accepted) |
-| UC-013 | Follow a DID through the registry network | Approved | 2026-12-14 | The Fabric identity is set in a file on the server (BR-001, accepted) |
+| UC-013 | Follow a DID through the registry network | Approved | 2026-12-14 | The Fabric identity is set in a file on the server (BR-001, accepted); corrected: a hash segment in the DID is marked in the list and chooses no DID document version |
 
 ## Test cases
 
@@ -60,19 +60,21 @@
 
 | Punkt | Betrifft | Vor Umsetzung entscheiden? | Entscheid |
 |---|---|---|---|
-| Branch `editor` exists in the repository; it holds a skeleton of a browser editor and a backend for RWP 0.0.12 (folders `editor` and `backend-editor`); its relation to the Note Producer is not decided | Rebuild | Yes | open |
+| Branch `editor` exists in the repository; it holds a skeleton of a browser editor, a backend (folders `editor`, `backend-editor`) and a folder `core` with Web Crypto primitives and record structures for RWP 0.0.12 | Rebuild | Yes | decided 2026-12-14: the code is written new. The branch is not taken over and stays as a reference only |
 | Pinned Root Schema versions (RWP 0.1.0, Annex A) change when RWP 1.0 is adopted | C-006 | No | accepted, to be re-pinned then |
 | Old change list (docs/archive/aenderungsliste.md) is archived without review; many findings may be obsolete in RWP 0.1.0 | RWP | No | owner reviews it after this Spec-Review |
 | Hash notation: no prefix inside a DID, prefix `sha256:` in fields. The legacy code used bare hashes everywhere | Rebuild | Yes | decided in the Entity model |
 | Deploy action is paused (manual start only) until the rebuild is deployable | Operations | No | decided |
 | `recordFinder` repository is archived only after everything runs in OpenRWP | Operations | No | decided |
-| Who signs the first Version of an AgentRecord whose owner is the Administrator Agent, and how the new key proves possession (mechanism, not part of the use cases) | UC-001, UC-002 | Yes | open |
+| Trust anchor of an organisation: the Administrator Agent signs the first version of its own DID document with its own key. The hash of this first version is the trust anchor. The organisation communicates it through other channels. OpenRWP keeps no central directory. The generic question is treated by the project owner in the RWC | UC-001, UC-002 | Yes | decided 2026-12-14 |
+| The signature policy of the Root AgentRecord Schema (RWP Annex A) was not verified. If it is `owner`, the Administrator signs the Version of a new AgentRecord with the key of the Administrator Agent in the browser (C-010) and UC-002 must say so. The key of a new Agent signs the first version of its own DID document | UC-002 | Yes | open |
+| UC-001 does not yet show the hash of the first DID document version of the Administrator Agent, which the organisation needs for the trust anchor | UC-001 | Yes | open |
 | The public address is fixed in the DID documents (record endpoint); changing the address later is not specified | UC-001 | No | open |
 | The key is held in the browser or a file (C-010); loss of the key cannot be recovered (key rotation and recovery are out of scope) | UC-002, UC-003 | No | accepted |
 | The editor keeps no local copy; two windows on one note are not detected, the last save wins; an unsaved text is lost when the page is left | UC-004 | No | accepted |
 | A draft is readable by anyone who knows the DID (C-011, RWP 6.8.4); OpenRWP has no access protection for drafts; this is explained in the documentation | UC-005 | No | accepted |
-| RWP 6.1 calls every Version immutable, while RWP 6.7.1 lets a draft change | RWP | No | reported in docs/spec-review.md; the RWP editor decides |
-| The format of the resolver option versionHash is not fixed by RWP; UC-011 BR-001 uses the prefix `sha256:` as in the fields | UC-011 | No | open, to be decided when the Resolver is built |
+| RWP 6.1 calls every Version immutable, while RWP 6.7.1 lets a draft change | RWP | No | decided 2026-12-14: the project owner raises an issue at RWP, immutable applies only to finalised Versions. OpenRWP follows 6.7.1 |
+| Resolver option versionHash: RWP has the hash of a DID document version (with prefix, 3.4, option in 3.7) and the hash of a Version of the Record (without prefix, in a DID, 4.6) | UC-011, UC-013 | No | decided 2026-12-14: the option is the hash of a DID document version with prefix. A hash segment in a DID chooses no DID document version |
 | The content of a document is readable by anyone who knows the DID, like a draft of a note; this is explained in the documentation | UC-008 | No | accepted |
 | The existing code (client-linux, backend) differs from the specification: login with device keys and DPoP instead of the Agent DID (UC-003), Records readable only after login instead of by anyone who knows the DID (C-011), capability links, bare hashes instead of `sha256:` in fields, any file type instead of four formats, namespaces and devices registered by the Administrator instead of installation and UC-002. The code is adapted in the rebuild. The behaviour of push, list, graph and pull stays | Rebuild | Yes | decided |
 | The Finder (repository recordFinder) differs from the specification: it checks `did:rwp:` instead of the method rec, calls the production network `prod` instead of `production`, falls back to a mock resolver, refuses drafts (HTTP 403) and shows Record fields of an older RWP version (snapshotHash, payloadHash, signature). The code is adapted when the Finder moves into OpenRWP. The four steps, the choice of the Network and the peer and the raw responses stay | Rebuild | Yes | decided |
@@ -117,7 +119,7 @@
 - 2026-12-14, decision: The capability links of the existing code are dropped. The Android client is not built. Documents are readable like notes by anyone who knows the DID (C-011); the existing backend is adapted.
 - 2026-12-14, decision: The Desktop Producer uses the login of UC-003 with the Agent key from a file. It keeps the session in the home folder of the Author until it ends (C-014) and logs in again when needed. Device keys, DPoP and the registration of devices by the Administrator are dropped. The client uses the hash notation of RWP 0.1.0.
 - 2026-12-14, decision (UC-011 to UC-013): The Finder of the repository recordFinder moves into OpenRWP with its behaviour: four steps, raw responses, choice of the Network and the peer. UC-013 is the Finder. UC-011 and UC-012 describe step 3 and step 4 as requests of a Consumer to the Resolver and the Custodian; UC-013 uses them.
-- 2026-12-14, decision (UC-011): The Resolver supports the options versionHash and versionTime (RWP 3.7, FR-012). The Finder offers neither a point in time nor a separate option; a DID with a version hash resolves that version.
+- 2026-12-14, decision (UC-011): The Resolver supports the options versionHash and versionTime (RWP 3.7, FR-012). The Finder offers no resolver option. Corrected on 2026-12-14: an earlier version said that a DID with a version hash resolves that version; this is not so, see the entry on the version hash below.
 - 2026-12-14, decision (UC-013): The Fabric identity stays in the configuration of the Finder (.env file and mounted folder). The Consumer does not enter a key location. FR-015 and C-009 changed accordingly. Reason: the existing code works this way, and a path entered in the browser would be a risk and more code.
 - 2026-12-14, decision (UC-001, UC-013): The installer asks for the address of a registry peer in addition to the Network (FR-001, UC-001 step 1 and BR-001). The Network and the peer entered are the defaults of the Finder (C-009, Entity model: Installation). The installer does not check that the peer answers and does not ask for the Fabric identity; the identity is a precondition of the installation.
 - 2026-12-14, decision (UC-013): The mock resolver is dropped, because it hides failures of the real Resolver. Drafts are shown as drafts, as everywhere in OpenRWP (C-011). The Finder checks no hash and no signature.
@@ -130,7 +132,11 @@
 - 2026-12-14, decision (Spec-Review): Values are written once. C-019 holds the limits of notes, the new C-021 holds the save and notice times, the length of the hash beginning and the timeout of the Finder. Use cases and the Entity model refer to them.
 - 2026-12-14, decision (Spec-Review): Validation steps use the formula "validates that". UC-011 refers to RWP 3.7 and not to 3.6.
 - 2026-12-14, decision (Test cases): Six journeys TC-001 to TC-006. The test data uses three invented, valid Namespaces and must be replaced by registered ones for a real run.
+- 2026-12-14, decision (rebuild): The code is written new. The branch `editor` is not taken over and stays as a reference only.
+- 2026-12-14, decision (trust anchor): The Administrator Agent of an installation is the root of that installation. It signs the first version of its own DID document with its own key. The hash of this first version is the trust anchor (RWP 3.5, 20.3). The organisation communicates it through other channels. OpenRWP keeps no central directory. The use cases do not yet show this hash (open point above).
+- 2026-12-14, decision (version hash): The resolver option versionHash is the hash of a DID document version with the prefix `sha256:` (RWP 3.4, 3.7). A hash segment in a DID has no prefix, names a Version of the Record (RWP 4.6) and chooses no DID document version. The Finder sends the DID as entered, sends no option and marks the Version with this hash in its list. Changed in UC-011 BR-001 and BR-003, UC-013 BR-004 and BR-005, TC-006.
+- 2026-12-14, decision (RWP): The project owner raises an issue at RWP: the word immutable of RWP 6.1 applies only to finalised Versions. OpenRWP follows RWP 6.7.1: a draft may change.
 
 ## Next session
 
-The specification set is complete with the merge of the pull request `spec/tests-review`. Before the rebuild starts, two points must be decided: the relation of the branch `editor` to the Note Producer, and who signs the first Version of an AgentRecord. The rebuild is planned in separate chats per component (Custodian, Resolver, Note Producer, Desktop Producer, Finder, installation). After the rebuild works, the repository `recordFinder` is archived and the deploy action is switched on again.
+The specification set is complete. Before the rebuild starts, two points must be decided: whether the signature policy of the Root AgentRecord Schema is `owner` (and UC-002 then states that the Administrator signs the AgentRecord), and whether UC-001 shows the hash of the first DID document version of the Administrator Agent. The rebuild starts new and is planned in separate chats per component (Custodian, Resolver, Note Producer, Desktop Producer, Finder, installation). After the rebuild works, the repository `recordFinder` is archived and the deploy action is switched on again.
